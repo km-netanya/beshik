@@ -55,10 +55,10 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
 .show{background:radial-gradient(120% 90% at 50% 0%,light-dark(#fffaf1,#2c261e),var(--goldbg));border:1px solid var(--line);border-radius:22px;padding:18px 14px 14px;display:grid;justify-items:center}
 .stage{position:relative;width:min(100%,400px);aspect-ratio:400/480}
 .stage>svg{position:absolute;inset:0;width:100%;height:100%}
-#tbox{position:absolute;left:18.75%;width:62.5%;top:22.9%;height:37.5%;display:grid;place-items:center;overflow:hidden}
-.stage.deco #tbox{top:19.8%;height:35.4%}
-#prev{text-align:center;line-height:1.15;white-space:pre-wrap;word-break:break-word;max-width:100%}
-#prev.empty{opacity:.35}
+.tb{position:absolute;left:18.75%;width:62.5%;top:22.9%;height:37.5%;display:grid;place-items:center;overflow:hidden}
+.stage.deco .tb{top:19.8%;height:35.4%}
+.pv{text-align:center;line-height:1.15;white-space:pre-wrap;word-break:break-word;max-width:100%}
+.pv.empty{opacity:.35}
 .capt{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:6px;color:var(--mute);font-size:15px}
 .capt b{color:var(--ink)}
 </style>
@@ -85,7 +85,7 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
         </g>
         <path id="decoIcon" d="" transform="translate(182 282) scale(1.5)"/>
       </svg>
-      <div id="tbox"><div id="prev"></div></div>
+      <div id="tbox" class="tb"><div id="prev" class="pv"></div></div>
     </div>
     <div class="capt"><span id="cSize">בחרו גודל בלון</span><span id="cFont"></span><span id="cColor"></span></div>
   </div>
@@ -170,16 +170,44 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
     <div class="field"><label for="ev">ספרו לי על האירוע</label><input id="ev" placeholder="למשל: יום הולדת, 12 בינואר (לא חובה)"></div>
     <div class="field"><label for="nt">הערות</label><input id="nt" placeholder="לא חובה"></div>
     <div class="price" id="price"><span>מחיר משוער</span><b id="priceNum">בחרו גודל בלון</b><small id="priceNote">1 ₪ לכל ס״מ של כיתוב · מינימום הזמנה 25 ₪</small></div>
-    <a class="send" id="send" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
-      שליחת ההזמנה בוואטסאפ
-    </a>
+    <button class="send" id="review" type="button">לתצוגה מקדימה ושליחה</button>
     <p class="err" id="err" role="alert"></p>
     <button class="sec" id="copy" type="button">העתקת פרטי ההזמנה</button>
     <p class="contact">050-416-5480 · B4165480@gmail.com</p>
   </section>
 </div>
 </div>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:#2b2620a6;display:grid;place-items:center;padding:14px;overflow-y:auto}
+.modal[hidden]{display:none}
+.box{background:var(--card);color:var(--ink);border-radius:22px;width:min(100%,560px);padding:20px;box-shadow:0 30px 60px -20px #000a;display:grid;gap:12px}
+.box h2{margin:0;font-size:24px}
+.box .lead{margin:0;color:var(--mute);font-size:15px}
+.mWrap{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:480px){.mWrap{grid-template-columns:1fr}.mStage{width:min(100%,220px);justify-self:center}}
+.mStage .stage{width:100%}
+.mList{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.mList dt{color:var(--mute)}.mList dd{margin:0;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+.mList dd.big{font-size:17px}
+.box .send{margin-top:4px}
+.box .sec{margin-top:0}
+</style>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h2 id="mTitle">כך תיראה ההזמנה שלך</h2>
+    <p class="lead">בדקו שהכול נכון. אם צריך לשנות משהו, חוזרים לעריכה.</p>
+    <div class="mWrap">
+      <div class="mStage" id="mStage"></div>
+      <dl class="mList" id="mList"></dl>
+    </div>
+    <a class="send" id="send" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
+      הכול נכון, שליחה בוואטסאפ
+    </a>
+    <button class="sec" id="back" type="button">חזרה לעריכה</button>
+  </div>
 </div>
 
 <script>
@@ -243,12 +271,14 @@ $('decos').innerHTML = DECOS.map((d,i) => `<button type="button" class="d" role=
 const sample = () => ($('txt').value.split('\n').find(l => l.trim()) || 'שלום').trim().slice(0,16);
 const tbox = $('tbox'), prev = $('prev'), stage = $('stage');
 
-function fit(){
-  const maxW = tbox.clientWidth, maxH = tbox.clientHeight;
+function fitIn(box, el){
+  const maxW = box.clientWidth, maxH = box.clientHeight;
+  if (!maxW || !maxH) return;
   let s = Math.min(110, maxH);
-  prev.style.fontSize = s + 'px';
-  while (s > 10 && (prev.scrollWidth > maxW || prev.scrollHeight > maxH)) { s -= 2; prev.style.fontSize = s + 'px'; }
+  el.style.fontSize = s + 'px';
+  while (s > 6 && (el.scrollWidth > maxW || el.scrollHeight > maxH)) { s -= 1; el.style.fontSize = s + 'px'; }
 }
+function fit(){ fitIn(tbox, prev); }
 function render(){
   const f = FONTS[st.font], c = COLORS[st.color], t = $('txt').value.trim();
   prev.textContent = t || 'מזל טוב\nאמא';
@@ -313,7 +343,33 @@ const pick = (id, sel, key) => $(id).addEventListener('click', e => {
 pick('cols', '.c', 'color'); pick('sizes', '.s', 'size'); pick('fonts', '.f', 'font'); pick('decos', '.d', 'deco');
 ['txt','nm','ph','ev','nt'].forEach(id => $(id).addEventListener('input', () => { $('err').textContent = ''; render(); }));
 
-$('send').addEventListener('click', e => { if (problem()) e.preventDefault(); });
+const modal = $('modal');
+function openReview(){
+  if (problem()) return;
+  const clone = stage.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.querySelectorAll('[id]').forEach(n => { if (!['bl','gd','gt'].includes(n.id)) n.removeAttribute('id'); });
+  clone.querySelectorAll('defs').forEach(d => d.remove());
+  $('mStage').replaceChildren(clone);
+  const f = FONTS[st.font], sz = SIZES[st.size], v = id => $(id).value.trim();
+  const rows = [['הכיתוב', v('txt'), 'big'], ['צבע', COLORS[st.color][0]], ['גודל הבלון', `${sz[0]} (${sz[1]})`], ['גופן', f[0]],
+    ['קישוט', DECOS[st.deco][0]], ['מחיר משוער', priceText()], ['שם', v('nm')], ['טלפון', v('ph')], ['האירוע', v('ev')], ['הערות', v('nt')]];
+  const dl = $('mList'); dl.replaceChildren();
+  rows.filter(r => r[1]).forEach(([k, val, cls]) => {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = k; dd.textContent = val; if (cls) dd.className = cls;
+    dl.append(dt, dd);
+  });
+  updateLink();
+  modal.hidden = false; document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => { fitIn(clone.querySelector('.tb'), clone.querySelector('.pv')); $('send').focus(); });
+}
+function closeReview(){ modal.hidden = true; document.body.style.overflow = ''; $('review').focus(); }
+$('review').addEventListener('click', openReview);
+$('back').addEventListener('click', closeReview);
+modal.addEventListener('click', e => { if (e.target === modal) closeReview(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeReview(); });
+$('send').addEventListener('click', () => setTimeout(closeReview, 300));
 $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(message()); $('copy').textContent = 'הפרטים הועתקו ✓'; }
   catch { $('copy').textContent = 'לא הצלחתי להעתיק'; }
