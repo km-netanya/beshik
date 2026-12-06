@@ -70,7 +70,7 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
         <defs>
           <radialGradient id="bl" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f5f1ea"/><stop offset="1" stop-color="#d8d0c3"/></radialGradient>
           <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a1c"/><stop offset=".45" stop-color="#e9cc6e"/><stop offset=".6" stop-color="#a8842c"/><stop offset="1" stop-color="#f3dc8a"/></linearGradient>
-          <linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5e3f05"/><stop offset=".45" stop-color="#b07f1a"/><stop offset=".6" stop-color="#6e4b0a"/><stop offset="1" stop-color="#a87a1c"/></linearGradient>
+          <linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5513"/><stop offset="0.2" stop-color="#f9e7a1"/><stop offset="0.42" stop-color="#c99a35"/><stop offset="0.52" stop-color="#6b4708"/><stop offset="0.68" stop-color="#b8872a"/><stop offset="0.86" stop-color="#f5dc8b"/><stop offset="1" stop-color="#8f6619"/></linearGradient>
         </defs>
         <path d="M200 380 C 185 410, 220 430, 200 455 S 190 470, 200 480" fill="none" stroke="#c9b48a" stroke-width="2"/>
         <circle cx="200" cy="200" r="170" fill="url(#bl)" stroke="#d6ccbd" stroke-width="1.5"/>
@@ -236,8 +236,8 @@ const FONTS = [
 // הצבעים שזמינים כרגע במלאי. כדי להחזיר צבע, מוסיפים את שמו לרשימה הזאת.
 const IN_STOCK = ['שחור','זהב'];
 const ALL_COLORS = [
-  ['שחור','#000000'],['זהב',['#5e3f05','#b07f1a','#6e4b0a','#a87a1c']],['לבן','#ffffff'],
-  ['כסף',['#7d8288','#e8ebee','#9aa0a6','#f2f4f6']],['רוז גולד',['#a8695e','#f0c3b6','#b87b6e','#f6d2c7']],
+  ['שחור','#000000'],['זהב',[['#7a5513',0],['#f9e7a1',0.2],['#c99a35',0.42],['#6b4708',0.52],['#b8872a',0.68],['#f5dc8b',0.86],['#8f6619',1]]],['לבן','#ffffff'],
+  ['כסף',[['#6f747a',0],['#f4f6f8',.25],['#9aa0a6',.5],['#e8ebee',.8],['#7d8288',1]]],['רוז גולד',[['#9a5c50',0],['#f6d2c7',.25],['#b87b6e',.5],['#f0c3b6',.8],['#a8695e',1]]],
   ['אדום','#d62828'],['ורוד','#ec5b93'],['סגול','#7b3fa0'],['כחול','#1f4fb4'],['טורקיז','#14a3a3'],['ירוק','#2e8b57']
 ];
 const COLORS = ALL_COLORS.filter(c => IN_STOCK.includes(c[0]));
@@ -263,7 +263,7 @@ const st = {font:0, color:0, size:-1, deco:0, unit:'cm'};
 const CUSTOM = 4;
 const isCustom = () => st.size === CUSTOM;
 const sizeName = () => isCustom() ? ($('cs').value.trim() ? `${$('cs').value.trim()} ${st.unit === 'in' ? 'אינץ׳' : 'ס״מ'}` : 'גודל אחר') : (SIZES[st.size] || [''])[0];
-const paint = v => Array.isArray(v) ? `linear-gradient(135deg,${v[0]},${v[1]} 45%,${v[2]} 60%,${v[3]})` : v;
+const paint = v => Array.isArray(v) ? `linear-gradient(180deg,${v.map(([c, p]) => `${c} ${p * 100}%`).join(',')})` : v;
 const enc = t => { let h = ''; for (let i = 0; i < t.length; i++) h += t.charCodeAt(i).toString(16).padStart(4,'0'); return h; };
 const dec = h => { let t = ''; for (let i = 0; i + 4 <= h.length; i += 4) t += String.fromCharCode(parseInt(h.slice(i, i+4), 16)); return t; };
 const checked = (sel, i) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-checked', +x.dataset.i === i));
@@ -306,6 +306,9 @@ function render(){
   prev.style.backgroundImage = metal ? paint(c[1]) : 'none';
   prev.style.webkitBackgroundClip = metal ? 'text' : '';
   prev.style.backgroundClip = metal ? 'text' : '';
+  prev.style.backgroundSize = metal ? '100% 1.15em' : '';
+  prev.style.backgroundRepeat = metal ? 'repeat-y' : '';
+  prev.style.filter = metal ? 'drop-shadow(0 1px 0 rgba(70,45,0,.5)) drop-shadow(0 2px 3px rgba(90,60,0,.25))' : '';
   prev.style.color = metal ? 'transparent' : c[1];
   const icon = $('decoIcon');
   icon.setAttribute('d', DECOS[st.deco][1]);
