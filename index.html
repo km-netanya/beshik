@@ -105,6 +105,12 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
 .s b{font-size:20px}.s span{color:var(--mute);font-size:14px}.s em{font-style:normal;color:var(--gold);font-weight:700;font-size:14px;margin-top:4px}
 .s small{font-size:13px;color:var(--mute)}
 .s .pr{color:var(--ink);font-weight:600;margin-top:2px}
+.s.cust{border-style:dashed}
+.custom{margin-top:12px}.custom[hidden]{display:none}
+.crow{display:flex;gap:10px;align-items:stretch}.crow input{flex:1}
+.units{display:flex;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:3px;flex:none}
+.units button{border:0;background:none;border-radius:9px;padding:0 16px;min-height:40px;cursor:pointer;font-weight:600}
+.units button[aria-pressed=true]{background:var(--gold);color:#fff}
 .s[aria-checked=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:var(--goldbg)}
 textarea,input{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 14px;font-size:16px;min-height:46px}
 textarea{min-height:92px;resize:vertical;font-size:18px}
@@ -128,6 +134,11 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
   <section class="card">
     <h2><b>2</b>גודל הבלון</h2>
     <div class="sizes" id="sizes" role="radiogroup" aria-label="גודל הבלון"></div>
+    <div class="custom" id="customBox" hidden>
+      <label for="cs">איזה גודל אתם רוצים?</label>
+      <div class="crow"><input id="cs" inputmode="decimal" placeholder="למשל: 50">
+        <div class="units" role="group" aria-label="יחידת מידה"><button type="button" data-u="cm" aria-pressed="true">ס״מ</button><button type="button" data-u="in" aria-pressed="false">אינץ׳</button></div></div>
+    </div>
     <p class="hint">רוחב המדבקה קבוע: 30 ס״מ. המחיר לפי אורך הכיתוב: <b>מינימום הזמנה 30 ₪, ועוד 10 ₪ לכל 10 ס״מ נוספים</b>. הגובה והגודל לא משפיעים על המחיר.</p>
   </section>
 
@@ -248,14 +259,18 @@ const DECOS = [
 const $ = id => document.getElementById(id);
 const cost = cm => Math.max(30, Math.ceil(cm / 10) * 10);
 const cardPrice = s => cost(s[4]) === cost(s[5]) ? `${cost(s[4])} ₪` : `${cost(s[4])}–${cost(s[5])} ₪`;
-const st = {font:0, color:0, size:-1, deco:0};
+const st = {font:0, color:0, size:-1, deco:0, unit:'cm'};
+const CUSTOM = 4;
+const isCustom = () => st.size === CUSTOM;
+const sizeName = () => isCustom() ? ($('cs').value.trim() ? `${$('cs').value.trim()} ${st.unit === 'in' ? 'אינץ׳' : 'ס״מ'}` : 'גודל אחר') : (SIZES[st.size] || [''])[0];
 const paint = v => Array.isArray(v) ? `linear-gradient(135deg,${v[0]},${v[1]} 45%,${v[2]} 60%,${v[3]})` : v;
 const enc = t => { let h = ''; for (let i = 0; i < t.length; i++) h += t.charCodeAt(i).toString(16).padStart(4,'0'); return h; };
 const dec = h => { let t = ''; for (let i = 0; i + 4 <= h.length; i += 4) t += String.fromCharCode(parseInt(h.slice(i, i+4), 16)); return t; };
 const checked = (sel, i) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-checked', +x.dataset.i === i));
 
 $('cols').innerHTML = COLORS.map((c,i) => `<button type="button" class="c" role="radio" data-i="${i}" aria-checked="${i===0}"><i style="background:${paint(c[1])}"></i>${c[0]}</button>`).join('');
-$('sizes').innerHTML = SIZES.map((s,i) => `<button type="button" class="s" role="radio" data-i="${i}" aria-checked="false"><b>${s[0]}</b><span>${s[1]}</span><em>אורך מומלץ: ${s[2]}</em><small>${s[3]}</small><small class="pr">מחיר משוער: ${cardPrice(s)}</small></button>`).join('');
+$('sizes').innerHTML = SIZES.map((s,i) => `<button type="button" class="s" role="radio" data-i="${i}" aria-checked="false"><b>${s[0]}</b><span>${s[1]}</span><em>אורך מומלץ: ${s[2]}</em><small>${s[3]}</small><small class="pr">מחיר משוער: ${cardPrice(s)}</small></button>`).join('')
+  + `<button type="button" class="s cust" role="radio" data-i="${CUSTOM}" aria-checked="false"><b>גודל אחר</b><span>רושמים בעצמכם את הגודל</span><small>בסנטימטרים או באינץ׳</small><small class="pr">מחיר: החל מ-30 ₪</small></button>`;
 $('fonts').innerHTML = FONTS.map((f,i) => `<button type="button" class="f" role="radio" data-i="${i}" aria-checked="${i===0}"><span style="font-family:'${f[0]}';font-weight:${f[1]}">שלום</span><small>${f[0]} · ${f[2]}</small></button>`).join('');
 $('decos').innerHTML = DECOS.map((d,i) => `<button type="button" class="d" role="radio" data-i="${i}" aria-checked="${i===0}">${d[1] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d[1]}"/></svg>` : ''}${d[0]}</button>`).join('');
 
@@ -296,9 +311,11 @@ function render(){
   icon.setAttribute('d', DECOS[st.deco][1]);
   icon.setAttribute('fill', metal ? 'url(#gt)' : c[1]);
   stage.classList.toggle('deco', st.deco > 0);
-  $('confetti').style.display = st.size >= 2 ? '' : 'none';
+  $('confetti').style.display = (st.size === 2 || st.size === 3) ? '' : 'none';
+  $('customBox').hidden = !isCustom();
+  document.querySelectorAll('[data-u]').forEach(b => b.setAttribute('aria-pressed', b.dataset.u === st.unit));
   const sz = SIZES[st.size];
-  $('cSize').innerHTML = sz ? `בלון <b>${sz[0]}</b>` : 'בחרו גודל בלון';
+  $('cSize').replaceChildren(); if (st.size >= 0) { const b = document.createElement('b'); b.textContent = sizeName(); $('cSize').append('בלון ', b); } else $('cSize').textContent = 'בחרו גודל בלון';
   $('cFont').textContent = f[0]; $('cColor').textContent = c[0];
   $('txtHint').innerHTML = sz ? `לבלון ${sz[0]} מומלץ כיתוב באורך <b>${sz[2]}</b>. ${sz[3]}.` : 'אפשר לכתוב כמה שורות. כל שורה חדשה תופיע בשורה נפרדת.';
   const smp = sample();
@@ -311,8 +328,8 @@ function render(){
 function message(){
   const f = FONTS[st.font], c = COLORS[st.color], sz = SIZES[st.size], v = id => $(id).value.trim();
   const lines = ['שלום Be Shik, אני רוצה להזמין כיתוב לבלון:', '', 'הכיתוב:', v('txt'), '',
-    `צבע: ${c[0]}`, `גודל הבלון: ${sz ? sz[0] + ' (' + sz[1] + ')' : 'לא נבחר'}`, `גופן: ${f[0]} (${f[2]})`, `קישוט: ${DECOS[st.deco][0]}`];
-  if (sz) lines.push(`מחיר משוער: ${priceText()}`);
+    `צבע: ${c[0]}`, `גודל הבלון: ${isCustom() ? sizeName() + ' (גודל אחר)' : sz ? sz[0] + ' (' + sz[1] + ')' : 'לא נבחר'}`, `גופן: ${f[0]} (${f[2]})`, `קישוט: ${DECOS[st.deco][0]}`];
+  if (st.size >= 0) lines.push(`מחיר משוער: ${priceText()}`);
   if (v('nm')) lines.push(`שם: ${v('nm')}`);
   if (v('ph')) lines.push(`טלפון: ${v('ph')}`);
   if (v('ev')) lines.push(`האירוע: ${v('ev')}`);
@@ -320,20 +337,22 @@ function message(){
   return lines.join('\n');
 }
 function priceText(){
+  if (isCustom()) return 'החל מ-30 ₪';
   const sz = SIZES[st.size]; if (!sz) return '';
   const lo = cost(sz[4]), hi = cost(sz[5]);
   return lo === hi ? `${lo} ₪` : `${lo}–${hi} ₪`;
 }
 function showPrice(){
   const sz = SIZES[st.size];
-  $('priceNum').textContent = sz ? priceText() : 'בחרו גודל בלון';
-  $('priceNote').textContent = sz
-    ? `לפי כיתוב באורך ${sz[2]} · המחיר הסופי לפי האורך בפועל · מינימום הזמנה 30 ₪`
+  $('priceNum').textContent = st.size >= 0 ? priceText() : 'בחרו גודל בלון';
+  $('priceNote').textContent = isCustom() ? 'המחיר הסופי לפי אורך הכיתוב · מינימום הזמנה 30 ₪ · 10 ₪ לכל 10 ס״מ נוספים'
+    : sz ? `לפי כיתוב באורך ${sz[2]} · המחיר הסופי לפי האורך בפועל · מינימום הזמנה 30 ₪`
     : 'מינימום הזמנה 30 ₪ · 10 ₪ לכל 10 ס״מ נוספים';
 }
 function updateLink(){ $('send').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`; }
 function problem(){
   if (st.size < 0) { $('err').textContent = 'צריך לבחור גודל בלון (שלב 2).'; $('sizes').scrollIntoView({block:'center'}); return true; }
+  if (isCustom() && !$('cs').value.trim()) { $('err').textContent = 'צריך לרשום את הגודל שאתם רוצים (שלב 2).'; $('cs').focus(); return true; }
   if (!$('txt').value.trim()) { $('err').textContent = 'צריך לכתוב את הכיתוב (שלב 3).'; $('txt').focus(); return true; }
   return false;
 }
@@ -343,7 +362,7 @@ const pick = (id, sel, key) => $(id).addEventListener('click', e => {
   st[key] = +b.dataset.i; checked(sel, st[key]); $('err').textContent = ''; render();
 });
 pick('cols', '.c', 'color'); pick('sizes', '.s', 'size'); pick('fonts', '.f', 'font'); pick('decos', '.d', 'deco');
-['txt','nm','ph','ev','nt'].forEach(id => $(id).addEventListener('input', () => { $('err').textContent = ''; render(); }));
+['txt','nm','ph','ev','nt','cs'].forEach(id => $(id).addEventListener('input', () => { $('err').textContent = ''; render(); }));
 
 const modal = $('modal');
 function openReview(){
@@ -354,7 +373,7 @@ function openReview(){
   clone.querySelectorAll('defs').forEach(d => d.remove());
   $('mStage').replaceChildren(clone);
   const f = FONTS[st.font], sz = SIZES[st.size], v = id => $(id).value.trim();
-  const rows = [['הכיתוב', v('txt'), 'big'], ['צבע', COLORS[st.color][0]], ['גודל הבלון', `${sz[0]} (${sz[1]})`], ['גופן', f[0]],
+  const rows = [['הכיתוב', v('txt'), 'big'], ['צבע', COLORS[st.color][0]], ['גודל הבלון', isCustom() ? sizeName() : `${sz[0]} (${sz[1]})`], ['גופן', f[0]],
     ['קישוט', DECOS[st.deco][0]], ['מחיר משוער', priceText()], ['שם', v('nm')], ['טלפון', v('ph')], ['האירוע', v('ev')], ['הערות', v('nt')]];
   const dl = $('mList'); dl.replaceChildren();
   rows.filter(r => r[1]).forEach(([k, val, cls]) => {
@@ -378,7 +397,8 @@ $('copy').addEventListener('click', async () => {
   setTimeout(() => $('copy').textContent = 'העתקת פרטי ההזמנה', 2200);
 });
 
-const FIELDS = ['txt','nm','ph','ev','nt'];
+const FIELDS = ['txt','nm','ph','ev','nt','cs'];
+document.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => { st.unit = b.dataset.u; render(); }));
 function save(){ try { localStorage.setItem('beshikOrder2', JSON.stringify({st, v:FIELDS.map(id => $(id).value)})); } catch {} }
 function syncChecks(){ checked('.c', st.color); checked('.s', st.size); checked('.f', st.font); checked('.d', st.deco); }
 try {
@@ -388,7 +408,8 @@ try {
     Object.assign(st, d.st);
     if (!(st.color < COLORS.length)) st.color = 0;
     if (!(st.font < FONTS.length)) st.font = 0;
-    if (!(st.size < SIZES.length)) st.size = -1;
+    if (!(st.size <= CUSTOM)) st.size = -1;
+    if (st.unit !== 'in') st.unit = 'cm';
     if (!(st.deco < DECOS.length)) st.deco = 0;
     syncChecks();
   }
@@ -402,7 +423,7 @@ function openOrder(){
   $('txt').value = dec(m[5]);
   syncChecks();
   const sz = SIZES[st.size];
-  $('ordtxt').textContent = `צבע: ${COLORS[st.color][0]} · בלון: ${sz ? sz[0] : 'לא נבחר'} · גופן: ${FONTS[st.font][0]} · קישוט: ${DECOS[st.deco][0]}`;
+  $('ordtxt').textContent = `צבע: ${COLORS[st.color][0]} · בלון: ${st.size >= 0 ? sizeName() : 'לא נבחר'} · גופן: ${FONTS[st.font][0]} · קישוט: ${DECOS[st.deco][0]}`;
   $('ord').hidden = false;
   render();
 }
