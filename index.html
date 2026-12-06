@@ -165,7 +165,7 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
     <h2><b>6</b>פרטים ושליחה</h2>
     <div class="two">
       <div><label for="nm">שם</label><input id="nm" autocomplete="name"></div>
-      <div><label for="qt">כמה בלונים?</label><input id="qt" inputmode="numeric" value="1"></div>
+      <div><label for="ph">טלפון</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right"></div>
     </div>
     <div class="field"><label for="ev">ספרו לי על האירוע</label><input id="ev" placeholder="למשל: יום הולדת, 12 בינואר (לא חובה)"></div>
     <div class="field"><label for="nt">הערות</label><input id="nt" placeholder="לא חובה"></div>
@@ -279,24 +279,24 @@ function render(){
 function message(){
   const f = FONTS[st.font], c = COLORS[st.color], sz = SIZES[st.size], v = id => $(id).value.trim();
   const lines = ['שלום Be Shik, אני רוצה להזמין כיתוב לבלון:', '', 'הכיתוב:', v('txt'), '',
-    `צבע: ${c[0]}`, `גודל הבלון: ${sz ? sz[0] + ' (' + sz[1] + ')' : 'לא נבחר'}`, `גופן: ${f[0]} (${f[2]})`, `קישוט: ${DECOS[st.deco][0]}`, `כמות בלונים: ${v('qt') || 1}`];
+    `צבע: ${c[0]}`, `גודל הבלון: ${sz ? sz[0] + ' (' + sz[1] + ')' : 'לא נבחר'}`, `גופן: ${f[0]} (${f[2]})`, `קישוט: ${DECOS[st.deco][0]}`];
   if (sz) lines.push(`מחיר משוער: ${priceText()}`);
   if (v('nm')) lines.push(`שם: ${v('nm')}`);
+  if (v('ph')) lines.push(`טלפון: ${v('ph')}`);
   if (v('ev')) lines.push(`האירוע: ${v('ev')}`);
   if (v('nt')) lines.push(`הערות: ${v('nt')}`);
   return lines.join('\n');
 }
 function priceText(){
   const sz = SIZES[st.size]; if (!sz) return '';
-  const q = Math.max(1, parseInt($('qt').value, 10) || 1);
-  const lo = Math.max(25, sz[4] * q), hi = Math.max(25, sz[5] * q);
+  const lo = Math.max(25, sz[4]), hi = Math.max(25, sz[5]);
   return lo === hi ? `${lo} ₪` : `${lo}–${hi} ₪`;
 }
 function showPrice(){
-  const sz = SIZES[st.size], q = Math.max(1, parseInt($('qt').value, 10) || 1);
+  const sz = SIZES[st.size];
   $('priceNum').textContent = sz ? priceText() : 'בחרו גודל בלון';
   $('priceNote').textContent = sz
-    ? `${q > 1 ? q + ' בלונים, ' : ''}לפי כיתוב באורך ${sz[2]} · המחיר הסופי לפי האורך בפועל · מינימום הזמנה 25 ₪`
+    ? `לפי כיתוב באורך ${sz[2]} · המחיר הסופי לפי האורך בפועל · מינימום הזמנה 25 ₪`
     : '1 ₪ לכל ס״מ של כיתוב · מינימום הזמנה 25 ₪';
 }
 function updateLink(){ $('send').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`; }
@@ -311,7 +311,7 @@ const pick = (id, sel, key) => $(id).addEventListener('click', e => {
   st[key] = +b.dataset.i; checked(sel, st[key]); $('err').textContent = ''; render();
 });
 pick('cols', '.c', 'color'); pick('sizes', '.s', 'size'); pick('fonts', '.f', 'font'); pick('decos', '.d', 'deco');
-['txt','nm','qt','ev','nt'].forEach(id => $(id).addEventListener('input', () => { $('err').textContent = ''; render(); }));
+['txt','nm','ph','ev','nt'].forEach(id => $(id).addEventListener('input', () => { $('err').textContent = ''; render(); }));
 
 $('send').addEventListener('click', e => { if (problem()) e.preventDefault(); });
 $('copy').addEventListener('click', async () => {
@@ -320,11 +320,11 @@ $('copy').addEventListener('click', async () => {
   setTimeout(() => $('copy').textContent = 'העתקת פרטי ההזמנה', 2200);
 });
 
-const FIELDS = ['txt','nm','qt','ev','nt'];
-function save(){ try { localStorage.setItem('beshikOrder', JSON.stringify({st, v:FIELDS.map(id => $(id).value)})); } catch {} }
+const FIELDS = ['txt','nm','ph','ev','nt'];
+function save(){ try { localStorage.setItem('beshikOrder2', JSON.stringify({st, v:FIELDS.map(id => $(id).value)})); } catch {} }
 function syncChecks(){ checked('.c', st.color); checked('.s', st.size); checked('.f', st.font); checked('.d', st.deco); }
 try {
-  const d = JSON.parse(localStorage.getItem('beshikOrder') || 'null');
+  const d = JSON.parse(localStorage.getItem('beshikOrder2') || 'null');
   if (d) {
     FIELDS.forEach((id,i) => $(id).value = d.v[i] ?? $(id).value);
     Object.assign(st, d.st);
