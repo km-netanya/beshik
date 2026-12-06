@@ -58,7 +58,7 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
 .tb{position:absolute;left:18.75%;width:62.5%;top:22.9%;height:37.5%;display:grid;place-items:center;overflow:hidden}
 .stage.deco .tb{top:19.8%;height:35.4%}
 .pv{text-align:center;line-height:1.15;white-space:pre-wrap;word-break:break-word;max-width:100%}
-.pv.empty{opacity:.35}
+.pv.empty{opacity:1}
 .capt{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:6px;color:var(--mute);font-size:15px}
 .capt b{color:var(--ink)}
 </style>
@@ -70,7 +70,7 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
         <defs>
           <radialGradient id="bl" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f5f1ea"/><stop offset="1" stop-color="#d8d0c3"/></radialGradient>
           <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a1c"/><stop offset=".45" stop-color="#e9cc6e"/><stop offset=".6" stop-color="#a8842c"/><stop offset="1" stop-color="#f3dc8a"/></linearGradient>
-          <linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5a17"/><stop offset=".45" stop-color="#c9a446"/><stop offset=".6" stop-color="#8f6d24"/><stop offset="1" stop-color="#d6b35c"/></linearGradient>
+          <linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5e3f05"/><stop offset=".45" stop-color="#b07f1a"/><stop offset=".6" stop-color="#6e4b0a"/><stop offset="1" stop-color="#a87a1c"/></linearGradient>
         </defs>
         <path d="M200 380 C 185 410, 220 430, 200 455 S 190 470, 200 480" fill="none" stroke="#c9b48a" stroke-width="2"/>
         <circle cx="200" cy="200" r="170" fill="url(#bl)" stroke="#d6ccbd" stroke-width="1.5"/>
@@ -128,7 +128,7 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
   <section class="card">
     <h2><b>2</b>גודל הבלון</h2>
     <div class="sizes" id="sizes" role="radiogroup" aria-label="גודל הבלון"></div>
-    <p class="hint">רוחב המדבקה קבוע: 30 ס״מ. המחיר: <b>1 ₪ לכל ס״מ</b> של אורך הכיתוב. הגובה והגודל לא משפיעים על המחיר.</p>
+    <p class="hint">רוחב המדבקה קבוע: 30 ס״מ. המחיר לפי אורך הכיתוב: <b>מינימום הזמנה 30 ₪, ועוד 10 ₪ לכל 10 ס״מ נוספים</b>. הגובה והגודל לא משפיעים על המחיר.</p>
   </section>
 
   <section class="card">
@@ -169,7 +169,7 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
     </div>
     <div class="field"><label for="ev">ספרו לי על האירוע</label><input id="ev" placeholder="למשל: יום הולדת, 12 בינואר (לא חובה)"></div>
     <div class="field"><label for="nt">הערות</label><input id="nt" placeholder="לא חובה"></div>
-    <div class="price" id="price"><span>מחיר משוער</span><b id="priceNum">בחרו גודל בלון</b><small id="priceNote">1 ₪ לכל ס״מ של כיתוב · מינימום הזמנה 25 ₪</small></div>
+    <div class="price" id="price"><span>מחיר משוער</span><b id="priceNum">בחרו גודל בלון</b><small id="priceNote">מינימום הזמנה 30 ₪ · 10 ₪ לכל 10 ס״מ נוספים</small></div>
     <button class="send" id="review" type="button">לתצוגה מקדימה ושליחה</button>
     <p class="err" id="err" role="alert"></p>
     <button class="sec" id="copy" type="button">העתקת פרטי ההזמנה</button>
@@ -225,7 +225,7 @@ const FONTS = [
 // הצבעים שזמינים כרגע במלאי. כדי להחזיר צבע, מוסיפים את שמו לרשימה הזאת.
 const IN_STOCK = ['שחור','זהב'];
 const ALL_COLORS = [
-  ['שחור','#151515'],['זהב',['#7a5a17','#c9a446','#8f6d24','#d6b35c']],['לבן','#ffffff'],
+  ['שחור','#000000'],['זהב',['#5e3f05','#b07f1a','#6e4b0a','#a87a1c']],['לבן','#ffffff'],
   ['כסף',['#7d8288','#e8ebee','#9aa0a6','#f2f4f6']],['רוז גולד',['#a8695e','#f0c3b6','#b87b6e','#f6d2c7']],
   ['אדום','#d62828'],['ורוד','#ec5b93'],['סגול','#7b3fa0'],['כחול','#1f4fb4'],['טורקיז','#14a3a3'],['ירוק','#2e8b57']
 ];
@@ -246,6 +246,8 @@ const DECOS = [
 ];
 
 const $ = id => document.getElementById(id);
+const cost = cm => Math.max(30, Math.ceil(cm / 10) * 10);
+const cardPrice = s => cost(s[4]) === cost(s[5]) ? `${cost(s[4])} ₪` : `${cost(s[4])}–${cost(s[5])} ₪`;
 const st = {font:0, color:0, size:-1, deco:0};
 const paint = v => Array.isArray(v) ? `linear-gradient(135deg,${v[0]},${v[1]} 45%,${v[2]} 60%,${v[3]})` : v;
 const enc = t => { let h = ''; for (let i = 0; i < t.length; i++) h += t.charCodeAt(i).toString(16).padStart(4,'0'); return h; };
@@ -253,7 +255,7 @@ const dec = h => { let t = ''; for (let i = 0; i + 4 <= h.length; i += 4) t += S
 const checked = (sel, i) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-checked', +x.dataset.i === i));
 
 $('cols').innerHTML = COLORS.map((c,i) => `<button type="button" class="c" role="radio" data-i="${i}" aria-checked="${i===0}"><i style="background:${paint(c[1])}"></i>${c[0]}</button>`).join('');
-$('sizes').innerHTML = SIZES.map((s,i) => `<button type="button" class="s" role="radio" data-i="${i}" aria-checked="false"><b>${s[0]}</b><span>${s[1]}</span><em>אורך מומלץ: ${s[2]}</em><small>${s[3]}</small><small class="pr">מחיר משוער: ${s[4]}–${s[5]} ₪</small></button>`).join('');
+$('sizes').innerHTML = SIZES.map((s,i) => `<button type="button" class="s" role="radio" data-i="${i}" aria-checked="false"><b>${s[0]}</b><span>${s[1]}</span><em>אורך מומלץ: ${s[2]}</em><small>${s[3]}</small><small class="pr">מחיר משוער: ${cardPrice(s)}</small></button>`).join('');
 $('fonts').innerHTML = FONTS.map((f,i) => `<button type="button" class="f" role="radio" data-i="${i}" aria-checked="${i===0}"><span style="font-family:'${f[0]}';font-weight:${f[1]}">שלום</span><small>${f[0]} · ${f[2]}</small></button>`).join('');
 $('decos').innerHTML = DECOS.map((d,i) => `<button type="button" class="d" role="radio" data-i="${i}" aria-checked="${i===0}">${d[1] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d[1]}"/></svg>` : ''}${d[0]}</button>`).join('');
 
@@ -319,15 +321,15 @@ function message(){
 }
 function priceText(){
   const sz = SIZES[st.size]; if (!sz) return '';
-  const lo = Math.max(25, sz[4]), hi = Math.max(25, sz[5]);
+  const lo = cost(sz[4]), hi = cost(sz[5]);
   return lo === hi ? `${lo} ₪` : `${lo}–${hi} ₪`;
 }
 function showPrice(){
   const sz = SIZES[st.size];
   $('priceNum').textContent = sz ? priceText() : 'בחרו גודל בלון';
   $('priceNote').textContent = sz
-    ? `לפי כיתוב באורך ${sz[2]} · המחיר הסופי לפי האורך בפועל · מינימום הזמנה 25 ₪`
-    : '1 ₪ לכל ס״מ של כיתוב · מינימום הזמנה 25 ₪';
+    ? `לפי כיתוב באורך ${sz[2]} · המחיר הסופי לפי האורך בפועל · מינימום הזמנה 30 ₪`
+    : 'מינימום הזמנה 30 ₪ · 10 ₪ לכל 10 ס״מ נוספים';
 }
 function updateLink(){ $('send').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`; }
 function problem(){
