@@ -156,7 +156,7 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
   </section>
 
   <section class="card">
-    <h2><b>2</b>למה הכיתוב?</h2>
+    <h2><b>2</b>למה הכיתוב? <span class="req">*</span></h2>
     <div class="cats" id="cats" role="radiogroup" aria-label="סוג המוצר">
       <button type="button" class="k" role="radio" data-k="bal" aria-checked="false">
         <svg viewBox="0 0 48 48" class="ico" aria-hidden="true"><ellipse class="fl" cx="24" cy="19" rx="13" ry="15"/><path d="M22 34h4l-2 3zM24 37c-3 3 3 5 0 9"/></svg>
@@ -170,7 +170,7 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
     </div>
 
     <div class="sub" id="subBal" hidden>
-      <label>גודל הבלון</label>
+      <label>גודל הבלון <span class="req">*</span></label>
       <div class="sizes" id="sizes" role="radiogroup" aria-label="גודל הבלון"></div>
     </div>
     <div class="sub" id="subWall" hidden>
@@ -179,7 +179,7 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
       <p class="hint">גודל הכיתוב לקיר בלונים: <b>50–60 ס״מ</b>.</p>
     </div>
     <div class="sub" id="subOther" hidden>
-      <label for="cs">איזה גודל אתם רוצים?</label>
+      <label for="cs">איזה גודל אתם רוצים? <span class="req">*</span></label>
       <div class="crow"><input id="cs" inputmode="decimal" placeholder="למשל: 25">
         <div class="units" role="group" aria-label="יחידת מידה"><button type="button" data-u="cm" aria-pressed="true">ס״מ</button><button type="button" data-u="in" aria-pressed="false">אינץ׳</button></div></div>
       <p class="hint">למשל: מדבקה למקרר, לחלון, לקופסת מתנה או לכל מקום אחר. את המקום אפשר לכתוב בהערות.</p>
@@ -188,7 +188,7 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
   </section>
 
   <section class="card">
-    <h2><b>3</b>הכיתוב</h2>
+    <h2><b>3</b>הכיתוב <span class="req">*</span></h2>
     <textarea id="txt" placeholder="למשל: מזל טוב&#10;אמא" aria-label="הכיתוב"></textarea>
     <p class="hint" id="txtHint">אפשר לכתוב כמה שורות. כל שורה חדשה תופיע בשורה נפרדת.</p>
   </section>
@@ -214,17 +214,25 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
   .send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:14px;border-radius:14px;background:var(--wa);color:#fff;font-weight:700;font-size:19px;text-decoration:none;border:0;cursor:pointer}
   .send svg{width:24px;height:24px;flex:none}
   .err{color:#c0392b;font-weight:600;margin:10px 0 0;min-height:1em}
+  input.bad,textarea.bad{border-color:#d93025!important;background:#fdecea!important;box-shadow:0 0 0 3px #d9302533}
+  .cats.bad,.sizes.bad{outline:2.5px solid #d93025;outline-offset:6px;border-radius:16px}
+  .bad{animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .ferr{color:#c62828;background:#fdecea;border-radius:10px;padding:8px 12px;margin:10px 0 0;font-weight:700;font-size:15px}
+  .req{color:#c62828;font-weight:700}
+  .reqnote{color:var(--mute);font-size:13px;margin:0 0 10px}
   .sec{margin-top:10px;width:100%;min-height:44px;border:1.5px solid var(--line);background:none;border-radius:12px;cursor:pointer}
   .contact{margin:14px 0 0;color:var(--mute);font-size:14px;text-align:center}
   </style>
   <section class="card">
     <h2><b>6</b>פרטים ושליחה</h2>
+    <p class="reqnote">שדות עם <span class="req">*</span> הם חובה.</p>
     <div class="two">
       <div><label for="nm">שם</label><input id="nm" autocomplete="name"></div>
       <div><label for="ph">טלפון</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right"></div>
     </div>
     <div class="two field">
-      <div><label for="pd">תאריך איסוף</label><input id="pd" type="date"></div>
+      <div><label for="pd">תאריך איסוף <span class="req">*</span></label><input id="pd" type="date"></div>
       <div><label for="pt">שעת איסוף</label><input id="pt" type="time" step="900"></div>
     </div>
     <div class="field"><label for="ev">ספרו לי על האירוע</label><input id="ev" placeholder="למשל: יום הולדת לנועה (לא חובה)"></div>
@@ -371,6 +379,7 @@ function fit(){ fitIn(tbox, prev); }
 
 function mode(){ return st.cat === 'wall' ? st.shape : st.cat === 'other' ? 'other' : 'bal'; }
 function render(){
+  clearBad();
   const f = FONTS[st.font], c = COLORS[st.color], t = $('txt').value.trim();
   prev.textContent = t || 'מזל טוב\nאמא';
   prev.style.fontFamily = `'${f[0]}', Assistant, sans-serif`;
@@ -445,7 +454,17 @@ function message(){
   return lines.join('\n');
 }
 function updateLink(){ $('send').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`; }
-function fail(msg, el){ $('err').textContent = msg; el.scrollIntoView({block:'center'}); if (el.focus) el.focus(); return true; }
+function clearBad(){ document.querySelectorAll('.bad').forEach(n => n.classList.remove('bad')); document.querySelectorAll('.ferr').forEach(n => n.remove()); }
+function fail(msg, el){
+  clearBad();
+  $('err').textContent = msg;
+  el.classList.add('bad');
+  const p = document.createElement('p'); p.className = 'ferr'; p.setAttribute('role', 'alert'); p.textContent = msg;
+  (el.closest('.crow') || el).after(p);
+  el.scrollIntoView({block:'center', behavior:'smooth'});
+  if (el.matches('input,textarea')) setTimeout(() => el.focus({preventScroll:true}), 350);
+  return true;
+}
 function problem(){
   if (!st.cat) return fail('צריך לבחור למה הכיתוב: בלון, קיר בלונים או אחר (שלב 2).', $('cats'));
   if (st.cat === 'bal' && st.size < 0) return fail('צריך לבחור גודל בלון (שלב 2).', $('sizes'));
