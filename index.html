@@ -44,10 +44,9 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
   <div>
     <p class="tag">הדפסות מתוקות לאירוע מושלם</p>
     <h1>כיתוב ועיצוב אישי לבלונים</h1>
-    <p class="sub">בוחרים צבע, גודל בלון, כיתוב וגופן, ושולחים את ההזמנה בוואטסאפ.</p>
+    <p class="sub">בוחרים צבע, למה הכיתוב (בלון, קיר בלונים או אחר), כיתוב וגופן, ושולחים את ההזמנה בוואטסאפ.</p>
   </div>
 </header>
-<div class="ord" id="ord" hidden role="status"><b>זו הדוגמה של ההזמנה שהתקבלה</b><span id="ordtxt"></span></div>
 
 <style>
 .grid{display:grid;gap:22px}
@@ -55,48 +54,57 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
 .show{background:radial-gradient(120% 90% at 50% 0%,light-dark(#fffaf1,#2c261e),var(--goldbg));border:1px solid var(--line);border-radius:22px;padding:18px 14px 14px;display:grid;justify-items:center}
 .stage{position:relative;width:min(100%,400px);aspect-ratio:400/480}
 .stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.stage svg .bal,.stage svg .w-circle,.stage svg .w-arch,.stage svg .w-oval,.stage svg .w-rect,.stage svg .oth{display:none}
+.stage.m-bal svg .bal,.stage.m-circle svg .w-circle,.stage.m-arch svg .w-arch,.stage.m-oval svg .w-oval,.stage.m-rect svg .w-rect,.stage.m-other svg .oth{display:inline}
 .tb{position:absolute;left:18.75%;width:62.5%;top:22.9%;height:37.5%;display:grid;place-items:center;overflow:hidden}
 .stage.deco .tb{top:19.8%;height:35.4%}
-.stage .wcirc,.stage .whalf{display:none}
-.stage.wc .bal,.stage.wh .bal{display:none}
-.stage.wc .wcirc,.stage.wh .whalf{display:inline}
-.stage.wc .tb{left:22.5%;width:55%;top:30%;height:32%}.stage.wc.deco .tb{top:27%;height:30%}
-.stage.wh .tb{left:24%;width:52%;top:53%;height:19%}.stage.wh.deco .tb{top:51%;height:14%}
+.stage.m-circle .tb{left:22.5%;width:55%;top:30%;height:32%}.stage.m-circle.deco .tb{top:27%;height:30%}
+.stage.m-arch .tb{left:23.75%;width:52.5%;top:35.4%;height:33.3%}.stage.m-arch.deco .tb{top:33.3%;height:29%}
+.stage.m-oval .tb{left:23.75%;width:52.5%;top:33.3%;height:33.3%}.stage.m-oval.deco .tb{top:30%;height:31%}
+.stage.m-rect .tb{left:21.25%;width:57.5%;top:33.3%;height:33.3%}.stage.m-rect.deco .tb{top:30%;height:31%}
+.stage.m-other .tb{left:17.5%;width:65%;top:31.25%;height:37.5%}.stage.m-other.deco .tb{top:29%;height:33%}
 .pv{text-align:center;line-height:1.15;white-space:pre-wrap;word-break:break-word;max-width:100%}
-.pv.empty{opacity:1}
 .capt{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:6px;color:var(--mute);font-size:15px}
 .capt b{color:var(--ink)}
 </style>
 <div class="grid">
 <div class="left">
-  <div class="show" aria-label="תצוגה מקדימה של הבלון">
-    <div class="stage" id="stage">
+  <div class="show" aria-label="תצוגה מקדימה">
+    <div class="stage m-bal" id="stage">
       <svg viewBox="0 0 400 480" aria-hidden="true">
         <defs>
           <radialGradient id="bl" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f5f1ea"/><stop offset="1" stop-color="#d8d0c3"/></radialGradient>
           <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a1c"/><stop offset=".45" stop-color="#e9cc6e"/><stop offset=".6" stop-color="#a8842c"/><stop offset="1" stop-color="#f3dc8a"/></linearGradient>
           <linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5513"/><stop offset="0.2" stop-color="#f9e7a1"/><stop offset="0.42" stop-color="#c99a35"/><stop offset="0.52" stop-color="#6b4708"/><stop offset="0.68" stop-color="#b8872a"/><stop offset="0.86" stop-color="#f5dc8b"/><stop offset="1" stop-color="#8f6619"/></linearGradient>
+          <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#5a4020" flood-opacity=".18"/></filter>
         </defs>
         <g class="bal">
-        <path d="M200 380 C 185 410, 220 430, 200 455 S 190 470, 200 480" fill="none" stroke="#c9b48a" stroke-width="2"/>
-        <circle cx="200" cy="200" r="170" fill="url(#bl)" stroke="#d6ccbd" stroke-width="1.5"/>
-        <g id="confetti"></g>
-        <ellipse cx="138" cy="112" rx="42" ry="20" fill="#fff" opacity=".75" transform="rotate(-32 138 112)"/>
-        <path d="M192 368 L208 368 L204 378 L196 378 Z" fill="#d8d0c3"/>
-        <g fill="url(#gd)">
-          <path d="M200 382 C 170 360, 150 372, 160 390 C 168 402, 188 392, 200 382 Z"/>
-          <path d="M200 382 C 230 360, 250 372, 240 390 C 232 402, 212 392, 200 382 Z"/>
-          <path d="M197 384 L183 420 L192 416 L199 424 Z"/><path d="M203 384 L217 420 L208 416 L201 424 Z"/>
-          <circle cx="200" cy="383" r="7"/>
+          <path d="M200 380 C 185 410, 220 430, 200 455 S 190 470, 200 480" fill="none" stroke="#c9b48a" stroke-width="2"/>
+          <circle cx="200" cy="200" r="170" fill="url(#bl)" stroke="#d6ccbd" stroke-width="1.5"/>
+          <g id="confetti"></g>
+          <ellipse cx="138" cy="112" rx="42" ry="20" fill="#fff" opacity=".75" transform="rotate(-32 138 112)"/>
+          <path d="M192 368 L208 368 L204 378 L196 378 Z" fill="#d8d0c3"/>
+          <g fill="url(#gd)">
+            <path d="M200 382 C 170 360, 150 372, 160 390 C 168 402, 188 392, 200 382 Z"/>
+            <path d="M200 382 C 230 360, 250 372, 240 390 C 232 402, 212 392, 200 382 Z"/>
+            <path d="M197 384 L183 420 L192 416 L199 424 Z"/><path d="M203 384 L217 420 L208 416 L201 424 Z"/>
+            <circle cx="200" cy="383" r="7"/>
+          </g>
         </g>
+        <g class="w-circle"><circle cx="200" cy="220" r="150" fill="#fbf7ef" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/><g id="gCircle"></g></g>
+        <g class="w-arch"><path d="M70 430 V210 A130 130 0 0 1 330 210 V430 Z" fill="#fbf7ef" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/><g id="gArch"></g><rect x="52" y="430" width="296" height="10" rx="5" fill="url(#gd)"/></g>
+        <g class="w-oval"><ellipse cx="200" cy="235" rx="135" ry="185" fill="#fbf7ef" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/><g id="gOval"></g></g>
+        <g class="w-rect"><rect x="60" y="70" width="280" height="340" rx="14" fill="#fbf7ef" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/><g id="gRect"></g></g>
+        <g class="oth">
+          <rect x="40" y="110" width="320" height="260" rx="20" fill="#fff" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/>
+          <rect x="54" y="124" width="292" height="232" rx="14" fill="none" stroke="#cdbb9a" stroke-width="1.5" stroke-dasharray="7 6"/>
+          <path d="M360 330 L360 350 Q360 370 340 370 L320 370 Z" fill="#efe6d6"/>
         </g>
-        <g class="wcirc"><circle cx="200" cy="220" r="150" fill="#fbf7ef" stroke="#e2d6c2" stroke-width="2"/><g id="ringC"></g></g>
-        <g class="whalf"><path d="M40 360 A160 160 0 0 1 360 360 Z" fill="#fbf7ef" stroke="#e2d6c2" stroke-width="2"/><g id="ringH"></g><rect x="22" y="360" width="356" height="10" rx="5" fill="url(#gd)"/></g>
         <path id="decoIcon" d="" transform="translate(182 282) scale(1.5)"/>
       </svg>
       <div id="tbox" class="tb"><div id="prev" class="pv"></div></div>
     </div>
-    <div class="capt"><span id="cSize">בחרו גודל בלון</span><span id="cFont"></span><span id="cColor"></span></div>
+    <div class="capt"><span id="cSize">בחרו למה הכיתוב</span><span id="cFont"></span><span id="cColor"></span></div>
   </div>
 </div>
 
@@ -108,31 +116,38 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
 .cols{display:flex;gap:12px;flex-wrap:wrap}
 .c{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 18px 10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:56px;font-weight:600}
 .c i{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:inset 0 -5px 8px #0002}
-.c[aria-checked=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.c[aria-checked=true],.f[aria-checked=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.k{border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:14px 10px 12px;cursor:pointer;display:grid;justify-items:center;gap:4px;text-align:center}
+.k svg{width:46px;height:46px}
+.k b{font-size:18px}.k small{color:var(--mute);font-size:13px;line-height:1.35}
+.sub{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}.sub[hidden]{display:none}
+.sub>label{display:block;font-weight:700;margin:0 0 8px;font-size:15px}
 .sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .s{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;cursor:pointer;text-align:start;display:grid;gap:2px;align-content:start}
 .s b{font-size:20px}.s span{color:var(--mute);font-size:14px}.s em{font-style:normal;color:var(--gold);font-weight:700;font-size:14px;margin-top:4px}
 .s small{font-size:13px;color:var(--mute)}
 .s .pr{color:var(--ink);font-weight:600;margin-top:2px}
-.s.cust{border-style:dashed}
-.custom{margin-top:12px}.custom[hidden]{display:none}
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.w{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 8px;cursor:pointer;display:grid;justify-items:center;gap:4px;font-weight:700}
+.w svg{width:54px;height:54px}.w small{font-weight:400;color:var(--mute);font-size:12px;text-align:center}
+.k[aria-checked=true],.s[aria-checked=true],.w[aria-checked=true],.d[aria-checked=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:var(--goldbg)}
 .crow{display:flex;gap:10px;align-items:stretch}.crow input{flex:1}
 .units{display:flex;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:3px;flex:none}
 .units button{border:0;background:none;border-radius:9px;padding:0 16px;min-height:40px;cursor:pointer;font-weight:600}
 .units button[aria-pressed=true]{background:var(--gold);color:#fff}
-.s[aria-checked=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:var(--goldbg)}
 textarea,input{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 14px;font-size:16px;min-height:46px}
 textarea{min-height:92px;resize:vertical;font-size:18px}
 .fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:420px;overflow-y:auto;padding:2px}
 .f{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px 8px;text-align:start;cursor:pointer;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
 .f span{font-size:27px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .f small{color:var(--mute);font-size:13px}
-.f[aria-checked=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
 .decos{display:flex;flex-wrap:wrap;gap:10px}
 .d{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;min-height:48px;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600}
 .d svg{width:22px;height:22px;fill:var(--gold)}
-.d[aria-checked=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:var(--goldbg)}
 .free{display:inline-block;background:var(--goldbg);color:var(--gold);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+.ico{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.ico .fl{fill:var(--goldbg)}
 </style>
 <div class="right">
   <section class="card">
@@ -141,18 +156,35 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
   </section>
 
   <section class="card">
-    <h2><b>2</b>בלון או קיר בלונים</h2>
-    <div class="sizes" id="sizes" role="radiogroup" aria-label="גודל הבלון"></div>
-    <div class="custom" id="wallBox" hidden>
+    <h2><b>2</b>למה הכיתוב?</h2>
+    <div class="cats" id="cats" role="radiogroup" aria-label="סוג המוצר">
+      <button type="button" class="k" role="radio" data-k="bal" aria-checked="false">
+        <svg viewBox="0 0 48 48" class="ico" aria-hidden="true"><ellipse class="fl" cx="24" cy="19" rx="13" ry="15"/><path d="M22 34h4l-2 3zM24 37c-3 3 3 5 0 9"/></svg>
+        <b>בלון</b><small>כיתוב לבלון<br>10–36 אינץ׳</small></button>
+      <button type="button" class="k" role="radio" data-k="wall" aria-checked="false">
+        <svg viewBox="0 0 48 48" class="ico" aria-hidden="true"><path class="fl" d="M11 44V22a13 13 0 0 1 26 0v22z"/><circle cx="12" cy="18" r="4"/><circle cx="18" cy="10" r="4"/><circle cx="27" cy="8" r="3.5"/><circle cx="35" cy="14" r="4"/></svg>
+        <b>קיר בלונים</b><small>קשת, עיגול,<br>אליפסה או מלבן</small></button>
+      <button type="button" class="k" role="radio" data-k="other" aria-checked="false">
+        <svg viewBox="0 0 48 48" class="ico" aria-hidden="true"><rect class="fl" x="6" y="11" width="36" height="27" rx="5"/><path d="M12 24h24M16 30h16"/><path d="M42 31v2a5 5 0 0 1-5 5h-4z"/></svg>
+        <b>אחר</b><small>גודל חופשי: מקרר,<br>חלון, קופסה…</small></button>
+    </div>
+
+    <div class="sub" id="subBal" hidden>
+      <label>גודל הבלון</label>
+      <div class="sizes" id="sizes" role="radiogroup" aria-label="גודל הבלון"></div>
+    </div>
+    <div class="sub" id="subWall" hidden>
       <label>צורת קיר הבלונים</label>
-      <div class="units" role="group" aria-label="צורת הקיר"><button type="button" data-sh="half" aria-pressed="true">חצי עיגול</button><button type="button" data-sh="circle" aria-pressed="false">עיגול</button></div>
+      <div class="shapes" id="shapes" role="radiogroup" aria-label="צורת הקיר"></div>
+      <p class="hint">גודל הכיתוב לקיר בלונים: <b>50–60 ס״מ</b>.</p>
     </div>
-    <div class="custom" id="customBox" hidden>
+    <div class="sub" id="subOther" hidden>
       <label for="cs">איזה גודל אתם רוצים?</label>
-      <div class="crow"><input id="cs" inputmode="decimal" placeholder="למשל: 50">
+      <div class="crow"><input id="cs" inputmode="decimal" placeholder="למשל: 25">
         <div class="units" role="group" aria-label="יחידת מידה"><button type="button" data-u="cm" aria-pressed="true">ס״מ</button><button type="button" data-u="in" aria-pressed="false">אינץ׳</button></div></div>
+      <p class="hint">למשל: מדבקה למקרר, לחלון, לקופסת מתנה או לכל מקום אחר. את המקום אפשר לכתוב בהערות.</p>
     </div>
-    <p class="hint">רוחב המדבקה קבוע: 30 ס״מ. המחיר לפי אורך הכיתוב: <b>מינימום הזמנה 30 ₪, ועוד 10 ₪ לכל 10 ס״מ נוספים</b>. הגובה והגודל לא משפיעים על המחיר.</p>
+    <p class="hint">רוחב המדבקה קבוע: 30 ס״מ. המחיר זהה לכל המוצרים ונקבע לפי אורך הכיתוב: <b>מינימום הזמנה 30 ₪, ועוד 10 ₪ לכל 10 ס״מ נוספים</b>.</p>
   </section>
 
   <section class="card">
@@ -173,13 +205,13 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
 
   <style>
   .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  label{display:block;font-weight:600;margin:0 0 6px;font-size:15px}
+  .card label{display:block;font-weight:600;margin:0 0 6px;font-size:15px}
   .field{margin-top:12px}
   .price{margin:16px 0 0;background:var(--goldbg);border-radius:14px;padding:12px 16px;display:grid;gap:2px}
   .price span{color:var(--mute);font-size:14px}
   .price b{font-size:26px;line-height:1.2}
   .price small{color:var(--mute);font-size:13px}
-  .send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:14px;border-radius:14px;background:var(--wa);color:#fff;font-weight:700;font-size:19px;text-decoration:none}
+  .send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:14px;border-radius:14px;background:var(--wa);color:#fff;font-weight:700;font-size:19px;text-decoration:none;border:0;cursor:pointer}
   .send svg{width:24px;height:24px;flex:none}
   .err{color:#c0392b;font-weight:600;margin:10px 0 0;min-height:1em}
   .sec{margin-top:10px;width:100%;min-height:44px;border:1.5px solid var(--line);background:none;border-radius:12px;cursor:pointer}
@@ -197,7 +229,7 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
     </div>
     <div class="field"><label for="ev">ספרו לי על האירוע</label><input id="ev" placeholder="למשל: יום הולדת לנועה (לא חובה)"></div>
     <div class="field"><label for="nt">הערות</label><input id="nt" placeholder="לא חובה"></div>
-    <div class="price" id="price"><span>מחיר משוער</span><b id="priceNum">בחרו גודל בלון</b><small id="priceNote">מינימום הזמנה 30 ₪ · 10 ₪ לכל 10 ס״מ נוספים</small></div>
+    <div class="price"><span>מחיר משוער</span><b id="priceNum">בחרו למה הכיתוב</b><small id="priceNote">מינימום הזמנה 30 ₪ · 10 ₪ לכל 10 ס״מ נוספים</small></div>
     <button class="send" id="review" type="button">לתצוגה מקדימה ושליחה</button>
     <p class="err" id="err" role="alert"></p>
     <button class="sec" id="copy" type="button">העתקת פרטי ההזמנה</button>
@@ -253,18 +285,26 @@ const FONTS = [
 // הצבעים שזמינים כרגע במלאי. כדי להחזיר צבע, מוסיפים את שמו לרשימה הזאת.
 const IN_STOCK = ['שחור','זהב'];
 const ALL_COLORS = [
-  ['שחור','#000000'],['זהב',[['#7a5513',0],['#f9e7a1',0.2],['#c99a35',0.42],['#6b4708',0.52],['#b8872a',0.68],['#f5dc8b',0.86],['#8f6619',1]]],['לבן','#ffffff'],
+  ['שחור','#000000'],['זהב',[['#7a5513',0],['#f9e7a1',.2],['#c99a35',.42],['#6b4708',.52],['#b8872a',.68],['#f5dc8b',.86],['#8f6619',1]]],['לבן','#ffffff'],
   ['כסף',[['#6f747a',0],['#f4f6f8',.25],['#9aa0a6',.5],['#e8ebee',.8],['#7d8288',1]]],['רוז גולד',[['#9a5c50',0],['#f6d2c7',.25],['#b87b6e',.5],['#f0c3b6',.8],['#a8695e',1]]],
   ['אדום','#d62828'],['ורוד','#ec5b93'],['סגול','#7b3fa0'],['כחול','#1f4fb4'],['טורקיז','#14a3a3'],['ירוק','#2e8b57']
 ];
 const COLORS = ALL_COLORS.filter(c => IN_STOCK.includes(c[0]));
-// גודלי הבלונים מתוך העלון
+// גודלי הבלונים מתוך העלון: שם, סוג, אורך מומלץ, למה מתאים, ס״מ מינימום, ס״מ מקסימום
 const SIZES = [
   ['10 אינץ׳','בלון סטנדרטי','10–15 ס״מ','מתאים לשם, גיל או מילה קצרה',10,15],
   ['18 אינץ׳','בלון סטנדרטי','15–25 ס״מ','מתאים לברכה קצרה ב-1–2 שורות',15,25],
   ['24 אינץ׳','באבלס / ענק','25–35 ס״מ','מתאים להקדשה קצרה ומרשימה',25,35],
   ['36 אינץ׳','ענק במיוחד','35–60 ס״מ','מתאים להקדשה ארוכה ועיצוב עשיר',35,60]
 ];
+// צורות קיר הבלונים
+const SHAPES = [
+  ['arch','קשת','מעוגל למעלה, ישר למטה','<path class="fl" d="M14 50V26a14 14 0 0 1 28 0v24z"/>'],
+  ['circle','עיגול','מסגרת עגולה','<circle class="fl" cx="28" cy="28" r="20"/>'],
+  ['oval','אליפסה','מסגרת מוארכת','<ellipse class="fl" cx="28" cy="28" rx="15" ry="22"/>'],
+  ['rect','מלבן','פאנל ישר','<rect class="fl" x="12" y="7" width="32" height="42" rx="3"/>']
+];
+const WALL_CM = [50, 60];
 const DECOS = [
   ['ללא',''],
   ['לבבות','M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.7 0 5.9 3.8 4.4 7.3C19.5 16.4 12 21 12 21z'],
@@ -272,49 +312,53 @@ const DECOS = [
   ['כתרים','M2.5 7.5l5 4.2L12 4.5l4.5 7.2 5-4.2-2 11.5h-15zM5 20.5h14v1.5H5z'],
   ['פרפרים','M11.3 8.6C9.6 5 6.4 3.3 3.8 4.1c-2.3.7-2.2 4 .2 6.4 1 1 2.4 1.6 3.8 1.9-1.9.6-3.3 2.1-3.1 4 .3 2.3 3 3.1 4.9 1.2 1.1-1.1 1.8-2.6 2.2-4.1.4 1.5 1.1 3 2.2 4.1 1.9 1.9 4.6 1.1 4.9-1.2.2-1.9-1.2-3.4-3.1-4 1.4-.3 2.8-.9 3.8-1.9 2.4-2.4 2.5-5.7.2-6.4-2.6-.8-5.8.9-7.5 4.5z']
 ];
+// מיקום הקישוט בכל תצוגה
+const ICON_AT = {bal:282, circle:285, arch:310, oval:305, rect:310, other:305};
 
 const $ = id => document.getElementById(id);
-const cost = cm => Math.max(30, Math.ceil(cm / 10) * 10);
-const cardPrice = s => cost(s[4]) === cost(s[5]) ? `${cost(s[4])} ₪` : `${cost(s[4])}–${cost(s[5])} ₪`;
-const st = {font:0, color:0, size:-1, deco:0, unit:'cm', shape:'half'};
-const CUSTOM = 4, WALL = 5;
-const isCustom = () => st.size === CUSTOM;
-const isWall = () => st.size === WALL;
-const shapeText = () => `${st.shape === 'circle' ? 'עיגול' : 'חצי עיגול'}, 50–60 ס״מ`;
-const sizeName = () => isWall() ? `קיר בלונים (${shapeText()})` : isCustom() ? ($('cs').value.trim() ? `${$('cs').value.trim()} ${st.unit === 'in' ? 'אינץ׳' : 'ס״מ'}` : 'גודל אחר') : (SIZES[st.size] || [''])[0];
+const st = {cat:'', font:0, color:0, size:-1, shape:'arch', deco:0, unit:'cm'};
 const paint = v => Array.isArray(v) ? `linear-gradient(180deg,${v.map(([c, p]) => `${c} ${p * 100}%`).join(',')})` : v;
-const enc = t => { let h = ''; for (let i = 0; i < t.length; i++) h += t.charCodeAt(i).toString(16).padStart(4,'0'); return h; };
-const dec = h => { let t = ''; for (let i = 0; i + 4 <= h.length; i += 4) t += String.fromCharCode(parseInt(h.slice(i, i+4), 16)); return t; };
-const checked = (sel, i) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-checked', +x.dataset.i === i));
+const cost = cm => Math.max(30, Math.ceil(cm / 10) * 10);
+const range = (a, b) => cost(a) === cost(b) ? `${cost(a)} ₪` : `${cost(a)}–${cost(b)} ₪`;
+const checked = (sel, val, key) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-checked', x.dataset[key] === String(val)));
+const shapeOf = () => SHAPES.find(s => s[0] === st.shape) || SHAPES[0];
+const customCm = () => { const n = parseFloat($('cs').value.replace(',', '.')); return n > 0 ? (st.unit === 'in' ? n * 2.54 : n) : 0; };
+const unitName = () => st.unit === 'in' ? 'אינץ׳' : 'ס״מ';
+
+function product(){
+  if (st.cat === 'bal') { const sz = SIZES[st.size]; return sz ? `בלון ${sz[0]} (${sz[1]})` : 'בלון'; }
+  if (st.cat === 'wall') return `קיר בלונים – ${shapeOf()[1]}, ${WALL_CM[0]}–${WALL_CM[1]} ס״מ`;
+  if (st.cat === 'other') return $('cs').value.trim() ? `אחר – ${$('cs').value.trim()} ${unitName()}` : 'אחר – גודל חופשי';
+  return '';
+}
 
 $('cols').innerHTML = COLORS.map((c,i) => `<button type="button" class="c" role="radio" data-i="${i}" aria-checked="${i===0}"><i style="background:${paint(c[1])}"></i>${c[0]}</button>`).join('');
-$('sizes').innerHTML = SIZES.map((s,i) => `<button type="button" class="s" role="radio" data-i="${i}" aria-checked="false"><b>${s[0]}</b><span>${s[1]}</span><em>אורך מומלץ: ${s[2]}</em><small>${s[3]}</small><small class="pr">מחיר משוער: ${cardPrice(s)}</small></button>`).join('')
-  + `<button type="button" class="s" role="radio" data-i="${WALL}" aria-checked="false"><b>קיר בלונים</b><span>חצי עיגול או עיגול</span><em>גודל: 50–60 ס״מ</em><small>כיתוב במרכז קיר הבלונים</small><small class="pr">מחיר: החל מ-30 ₪</small></button>`
-  + `<button type="button" class="s cust" role="radio" data-i="${CUSTOM}" aria-checked="false"><b>גודל אחר</b><span>רושמים בעצמכם את הגודל</span><small>בסנטימטרים או באינץ׳</small><small class="pr">מחיר: החל מ-30 ₪</small></button>`;
+$('sizes').innerHTML = SIZES.map((s,i) => `<button type="button" class="s" role="radio" data-i="${i}" aria-checked="false"><b>${s[0]}</b><span>${s[1]}</span><em>אורך מומלץ: ${s[2]}</em><small>${s[3]}</small><small class="pr">מחיר משוער: ${range(s[4], s[5])}</small></button>`).join('');
+$('shapes').innerHTML = SHAPES.map(s => `<button type="button" class="w" role="radio" data-sh="${s[0]}" aria-checked="${s[0]===st.shape}"><svg viewBox="0 0 56 56" class="ico" aria-hidden="true">${s[3]}</svg>${s[1]}<small>${s[2]}</small></button>`).join('');
 $('fonts').innerHTML = FONTS.map((f,i) => `<button type="button" class="f" role="radio" data-i="${i}" aria-checked="${i===0}"><span style="font-family:'${f[0]}';font-weight:${f[1]}">שלום</span><small>${f[0]} · ${f[2]}</small></button>`).join('');
 $('decos').innerHTML = DECOS.map((d,i) => `<button type="button" class="d" role="radio" data-i="${i}" aria-checked="${i===0}">${d[1] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d[1]}"/></svg>` : ''}${d[0]}</button>`).join('');
 
-// confetti for the bubble balloons
+// confetti for the bubble balloons, and balloon garlands for the walls
 {
-  let s = 7, dots = '';
+  let s = 7;
   const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  let dots = '';
   for (let k = 0; k < 160; k++) {
     const a = rnd() * Math.PI, r = 110 + rnd() * 55, x = 200 + Math.cos(a) * r * (rnd() > .5 ? 1 : -1), y = 200 + Math.sin(a) * r * .95;
     if (y > 318 && (x - 200) ** 2 + (y - 200) ** 2 < 160 ** 2) dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3 + rnd() * 5).toFixed(1)}" fill="url(#gd)" opacity="${(.55 + rnd() * .4).toFixed(2)}"/>`;
   }
   $('confetti').innerHTML = dots;
+  const garland = pts => pts.map(([x, y], k) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${[22, 16, 19][k % 3]}" fill="${k % 2 ? 'url(#bl)' : 'url(#gd)'}" stroke="#d6ccbd" stroke-width="1"/>`).join('');
+  const arc = (cx, cy, rx, ry, a0, a1, n) => Array.from({length: n}, (_, k) => { const a = a0 + (a1 - a0) * k / (n - 1); return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
+  $('gCircle').innerHTML = garland(arc(200, 220, 168, 168, 0, Math.PI * 2 * 25 / 26, 26));
+  $('gOval').innerHTML = garland(arc(200, 235, 153, 203, 0, Math.PI * 2 * 27 / 28, 28));
+  $('gArch').innerHTML = garland([...arc(200, 210, 148, 148, Math.PI * 1.02, Math.PI * 1.98, 13), [348, 250], [350, 290], [346, 328], [352, 364], [347, 400], [55, 250], [52, 288]]);
+  const corner = (x0, y0, dx, dy) => [[x0, y0], [x0 + 30 * dx, y0 - 6 * dy], [x0 + 62 * dx, y0 + 2 * dy], [x0 + 92 * dx, y0 - 4 * dy], [x0 + 120 * dx, y0 + 4 * dy], [x0 - 4 * dx, y0 + 32 * dy], [x0 + 4 * dx, y0 + 64 * dy], [x0 - 4 * dx, y0 + 94 * dy], [x0 + 26 * dx, y0 + 26 * dy]];
+  $('gRect').innerHTML = garland([...corner(64, 74, 1, 1), ...corner(336, 406, -1, -1)]);
 }
 
 const sample = () => ($('txt').value.split('\n').find(l => l.trim()) || 'שלום').trim().slice(0,16);
 const tbox = $('tbox'), prev = $('prev'), stage = $('stage');
-{
-  const ring = (cx, cy, R, n, a0, a1) => Array.from({length: n}, (_, k) => {
-    const a = a0 + (a1 - a0) * k / (n - 1), x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R, r = k % 3 === 1 ? 17 : 22;
-    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${k % 2 ? 'url(#bl)' : 'url(#gd)'}" stroke="#d6ccbd" stroke-width="1"/>`;
-  }).join('');
-  $('ringC').innerHTML = ring(200, 220, 168, 26, 0, Math.PI * 2 * 25 / 26);
-  $('ringH').innerHTML = ring(200, 360, 178, 17, Math.PI, Math.PI * 2);
-}
 
 function fitIn(box, el){
   const maxW = box.clientWidth, maxH = box.clientHeight;
@@ -324,10 +368,11 @@ function fitIn(box, el){
   while (s > 6 && (el.scrollWidth > maxW || el.scrollHeight > maxH)) { s -= 1; el.style.fontSize = s + 'px'; }
 }
 function fit(){ fitIn(tbox, prev); }
+
+function mode(){ return st.cat === 'wall' ? st.shape : st.cat === 'other' ? 'other' : 'bal'; }
 function render(){
   const f = FONTS[st.font], c = COLORS[st.color], t = $('txt').value.trim();
   prev.textContent = t || 'מזל טוב\nאמא';
-  prev.classList.toggle('empty', !t);
   prev.style.fontFamily = `'${f[0]}', Assistant, sans-serif`;
   prev.style.fontWeight = f[1];
   const metal = Array.isArray(c[1]);
@@ -338,22 +383,23 @@ function render(){
   prev.style.backgroundRepeat = metal ? 'repeat-y' : '';
   prev.style.filter = metal ? 'drop-shadow(0 1px 0 rgba(70,45,0,.5)) drop-shadow(0 2px 3px rgba(90,60,0,.25))' : '';
   prev.style.color = metal ? 'transparent' : c[1];
+  const m = mode();
+  stage.className = `stage m-${m}${st.deco > 0 ? ' deco' : ''}`;
   const icon = $('decoIcon');
   icon.setAttribute('d', DECOS[st.deco][1]);
   icon.setAttribute('fill', metal ? 'url(#gt)' : c[1]);
-  stage.classList.toggle('deco', st.deco > 0);
-  stage.classList.toggle('wc', isWall() && st.shape === 'circle');
-  stage.classList.toggle('wh', isWall() && st.shape !== 'circle');
-  icon.setAttribute('transform', isWall() ? (st.shape === 'circle' ? 'translate(182 285) scale(1.5)' : 'translate(182 318) scale(1.5)') : 'translate(182 282) scale(1.5)');
-  $('wallBox').hidden = !isWall();
-  document.querySelectorAll('[data-sh]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sh === st.shape));
-  $('confetti').style.display = (st.size === 2 || st.size === 3) ? '' : 'none';
-  $('customBox').hidden = !isCustom();
+  icon.setAttribute('transform', `translate(182 ${ICON_AT[m]}) scale(1.5)`);
+  $('confetti').style.display = st.cat === 'bal' && st.size >= 2 ? '' : 'none';
+  $('subBal').hidden = st.cat !== 'bal'; $('subWall').hidden = st.cat !== 'wall'; $('subOther').hidden = st.cat !== 'other';
+  checked('.k', st.cat, 'k'); checked('.s', st.size, 'i'); checked('.w', st.shape, 'sh');
   document.querySelectorAll('[data-u]').forEach(b => b.setAttribute('aria-pressed', b.dataset.u === st.unit));
-  const sz = SIZES[st.size];
-  $('cSize').replaceChildren(); if (st.size >= 0) { const b = document.createElement('b'); b.textContent = sizeName(); $('cSize').append(isWall() ? '' : 'בלון ', b); } else $('cSize').textContent = 'בחרו גודל בלון';
+  const cs = $('cSize'); cs.replaceChildren();
+  if (st.cat) { const b = document.createElement('b'); b.textContent = product(); cs.append(b); } else cs.textContent = 'בחרו למה הכיתוב';
   $('cFont').textContent = f[0]; $('cColor').textContent = c[0];
-  $('txtHint').innerHTML = sz ? `לבלון ${sz[0]} מומלץ כיתוב באורך <b>${sz[2]}</b>. ${sz[3]}.` : 'אפשר לכתוב כמה שורות. כל שורה חדשה תופיע בשורה נפרדת.';
+  const sz = st.cat === 'bal' ? SIZES[st.size] : null;
+  $('txtHint').innerHTML = sz ? `לבלון ${sz[0]} מומלץ כיתוב באורך <b>${sz[2]}</b>. ${sz[3]}.`
+    : st.cat === 'wall' ? `לקיר בלונים מתאים כיתוב בגודל <b>${WALL_CM[0]}–${WALL_CM[1]} ס״מ</b>.`
+    : 'אפשר לכתוב כמה שורות. כל שורה חדשה תופיע בשורה נפרדת.';
   const smp = sample();
   document.querySelectorAll('.f span').forEach(sp => sp.textContent = smp);
   fit();
@@ -361,32 +407,22 @@ function render(){
   showPrice(); updateLink(); save();
 }
 
-function message(){
-  const f = FONTS[st.font], c = COLORS[st.color], sz = SIZES[st.size], v = id => $(id).value.trim();
-  const lines = ['שלום Be Shik, אני רוצה להזמין כיתוב לבלון:', '', 'הכיתוב:', v('txt'), '',
-    `צבע: ${c[0]}`, `${isWall() ? 'קיר בלונים' : 'גודל הבלון'}: ${isWall() ? shapeText() : isCustom() ? sizeName() + ' (גודל אחר)' : sz ? sz[0] + ' (' + sz[1] + ')' : 'לא נבחר'}`, `גופן: ${f[0]} (${f[2]})`, `קישוט: ${DECOS[st.deco][0]}`];
-  if (st.size >= 0) lines.push(`מחיר משוער: ${priceText()}`);
-  if (v('pd')) lines.push(`איסוף: ${pickupText()}`);
-  if (v('nm')) lines.push(`שם: ${v('nm')}`);
-  if (v('ph')) lines.push(`טלפון: ${v('ph')}`);
-  if (v('ev')) lines.push(`האירוע: ${v('ev')}`);
-  if (v('nt')) lines.push(`הערות: ${v('nt')}`);
-  return lines.join('\n');
-}
 function priceText(){
-  if (isCustom() || isWall()) return 'החל מ-30 ₪';
-  const sz = SIZES[st.size]; if (!sz) return '';
-  const lo = cost(sz[4]), hi = cost(sz[5]);
-  return lo === hi ? `${lo} ₪` : `${lo}–${hi} ₪`;
+  if (st.cat === 'bal') { const sz = SIZES[st.size]; return sz ? range(sz[4], sz[5]) : ''; }
+  if (st.cat === 'wall') return range(WALL_CM[0], WALL_CM[1]);
+  if (st.cat === 'other') { const cm = customCm(); return cm ? `${cost(cm)} ₪` : 'החל מ-30 ₪'; }
+  return '';
 }
 function showPrice(){
-  const sz = SIZES[st.size];
-  $('priceNum').textContent = st.size >= 0 ? priceText() : 'בחרו גודל בלון';
-  $('priceNote').textContent = (isCustom() || isWall()) ? 'המחיר הסופי לפי אורך הכיתוב · מינימום הזמנה 30 ₪ · 10 ₪ לכל 10 ס״מ נוספים'
-    : sz ? `לפי כיתוב באורך ${sz[2]} · המחיר הסופי לפי האורך בפועל · מינימום הזמנה 30 ₪`
+  const p = priceText();
+  $('priceNum').textContent = p || (st.cat === 'bal' ? 'בחרו גודל בלון' : 'בחרו למה הכיתוב');
+  const sz = st.cat === 'bal' ? SIZES[st.size] : null;
+  $('priceNote').textContent = sz ? `לפי כיתוב באורך ${sz[2]} · המחיר הסופי לפי האורך בפועל · מינימום הזמנה 30 ₪`
+    : st.cat === 'wall' ? `לפי כיתוב בגודל ${WALL_CM[0]}–${WALL_CM[1]} ס״מ · המחיר הסופי לפי האורך בפועל`
+    : st.cat === 'other' && customCm() ? `לפי ${$('cs').value.trim()} ${unitName()} · מינימום הזמנה 30 ₪ · 10 ₪ לכל 10 ס״מ נוספים`
     : 'מינימום הזמנה 30 ₪ · 10 ₪ לכל 10 ס״מ נוספים';
 }
-function updateLink(){ $('send').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`; }
+
 function todayStr(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 $('pd').min = todayStr();
 function pickupText(){
@@ -395,32 +431,58 @@ function pickupText(){
   const day = new Date(y, m - 1, dd).toLocaleDateString('he-IL', {weekday:'long', day:'numeric', month:'numeric', year:'numeric'});
   return t ? `${day}, בשעה ${t}` : day;
 }
+
+function message(){
+  const f = FONTS[st.font], c = COLORS[st.color], v = id => $(id).value.trim();
+  const lines = ['שלום Be Shik, אני רוצה להזמין כיתוב:', '', 'הכיתוב:', v('txt'), '',
+    `מוצר: ${product() || 'לא נבחר'}`, `צבע: ${c[0]}`, `גופן: ${f[0]} (${f[2]})`, `קישוט: ${DECOS[st.deco][0]}`];
+  if (priceText()) lines.push(`מחיר משוער: ${priceText()}`);
+  if (v('pd')) lines.push(`איסוף: ${pickupText()}`);
+  if (v('nm')) lines.push(`שם: ${v('nm')}`);
+  if (v('ph')) lines.push(`טלפון: ${v('ph')}`);
+  if (v('ev')) lines.push(`האירוע: ${v('ev')}`);
+  if (v('nt')) lines.push(`הערות: ${v('nt')}`);
+  return lines.join('\n');
+}
+function updateLink(){ $('send').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`; }
+function fail(msg, el){ $('err').textContent = msg; el.scrollIntoView({block:'center'}); if (el.focus) el.focus(); return true; }
 function problem(){
-  if (st.size < 0) { $('err').textContent = 'צריך לבחור גודל בלון (שלב 2).'; $('sizes').scrollIntoView({block:'center'}); return true; }
-  if (isCustom() && !$('cs').value.trim()) { $('err').textContent = 'צריך לרשום את הגודל שאתם רוצים (שלב 2).'; $('cs').focus(); return true; }
-  if (!$('pd').value) { $('err').textContent = 'צריך לבחור תאריך איסוף (שלב 6).'; $('pd').focus(); return true; }
-  if ($('pd').value < todayStr()) { $('err').textContent = 'תאריך האיסוף כבר עבר. בחרו תאריך אחר.'; $('pd').focus(); return true; }
-  if (!$('txt').value.trim()) { $('err').textContent = 'צריך לכתוב את הכיתוב (שלב 3).'; $('txt').focus(); return true; }
+  if (!st.cat) return fail('צריך לבחור למה הכיתוב: בלון, קיר בלונים או אחר (שלב 2).', $('cats'));
+  if (st.cat === 'bal' && st.size < 0) return fail('צריך לבחור גודל בלון (שלב 2).', $('sizes'));
+  if (st.cat === 'other' && !$('cs').value.trim()) return fail('צריך לרשום את הגודל שאתם רוצים (שלב 2).', $('cs'));
+  if (!$('txt').value.trim()) return fail('צריך לכתוב את הכיתוב (שלב 3).', $('txt'));
+  if (!$('pd').value) return fail('צריך לבחור תאריך איסוף (שלב 6).', $('pd'));
+  if ($('pd').value < todayStr()) return fail('תאריך האיסוף כבר עבר. בחרו תאריך אחר.', $('pd'));
   return false;
 }
 
-const pick = (id, sel, key) => $(id).addEventListener('click', e => {
-  const b = e.target.closest(sel); if (!b) return;
-  st[key] = +b.dataset.i; checked(sel, st[key]); $('err').textContent = ''; render();
+const pick = (id, sel, fn) => $(id).addEventListener('click', e => { const b = e.target.closest(sel); if (!b) return; fn(b); $('err').textContent = ''; render(); });
+pick('cols', '.c', b => { st.color = +b.dataset.i; document.querySelectorAll('.c').forEach(x => x.setAttribute('aria-checked', x === b)); });
+pick('cats', '.k', b => { st.cat = b.dataset.k; });
+pick('sizes', '.s', b => { st.size = +b.dataset.i; });
+pick('shapes', '.w', b => { st.shape = b.dataset.sh; });
+pick('fonts', '.f', b => { st.font = +b.dataset.i; document.querySelectorAll('.f').forEach(x => x.setAttribute('aria-checked', x === b)); });
+pick('decos', '.d', b => { st.deco = +b.dataset.i; document.querySelectorAll('.d').forEach(x => x.setAttribute('aria-checked', x === b)); });
+document.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => { st.unit = b.dataset.u; render(); }));
+const FIELDS = ['txt','nm','ph','ev','nt','cs','pd','pt'];
+FIELDS.forEach(id => ['input','change'].forEach(t => $(id).addEventListener(t, () => { $('err').textContent = ''; render(); })));
+
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(message()); $('copy').textContent = 'הפרטים הועתקו ✓'; }
+  catch { $('copy').textContent = 'לא הצלחתי להעתיק'; }
+  setTimeout(() => $('copy').textContent = 'העתקת פרטי ההזמנה', 2200);
 });
-pick('cols', '.c', 'color'); pick('sizes', '.s', 'size'); pick('fonts', '.f', 'font'); pick('decos', '.d', 'deco');
-['txt','nm','ph','ev','nt','cs','pd','pt'].forEach(id => ['input','change'].forEach(t => $(id).addEventListener(t, () => { $('err').textContent = ''; render(); })));
 
 const modal = $('modal');
 function openReview(){
   if (problem()) return;
   const clone = stage.cloneNode(true);
   clone.removeAttribute('id');
-  clone.querySelectorAll('[id]').forEach(n => { if (!['bl','gd','gt'].includes(n.id)) n.removeAttribute('id'); });
   clone.querySelectorAll('defs').forEach(d => d.remove());
+  clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
   $('mStage').replaceChildren(clone);
-  const f = FONTS[st.font], sz = SIZES[st.size], v = id => $(id).value.trim();
-  const rows = [['הכיתוב', v('txt'), 'big'], ['צבע', COLORS[st.color][0]], [isWall() ? 'קיר בלונים' : 'גודל הבלון', isWall() ? shapeText() : isCustom() ? sizeName() : `${sz[0]} (${sz[1]})`], ['גופן', f[0]],
+  const f = FONTS[st.font], v = id => $(id).value.trim();
+  const rows = [['הכיתוב', v('txt'), 'big'], ['מוצר', product()], ['צבע', COLORS[st.color][0]], ['גופן', f[0]],
     ['קישוט', DECOS[st.deco][0]], ['מחיר משוער', priceText()], ['איסוף', pickupText()], ['שם', v('nm')], ['טלפון', v('ph')], ['האירוע', v('ev')], ['הערות', v('nt')]];
   const dl = $('mList'); dl.replaceChildren();
   rows.filter(r => r[1]).forEach(([k, val, cls]) => {
@@ -438,46 +500,26 @@ $('back').addEventListener('click', closeReview);
 modal.addEventListener('click', e => { if (e.target === modal) closeReview(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeReview(); });
 $('send').addEventListener('click', () => setTimeout(closeReview, 300));
-$('copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(message()); $('copy').textContent = 'הפרטים הועתקו ✓'; }
-  catch { $('copy').textContent = 'לא הצלחתי להעתיק'; }
-  setTimeout(() => $('copy').textContent = 'העתקת פרטי ההזמנה', 2200);
-});
 
-const FIELDS = ['txt','nm','ph','ev','nt','cs','pd','pt'];
-document.querySelectorAll('[data-sh]').forEach(b => b.addEventListener('click', () => { st.shape = b.dataset.sh; render(); }));
-document.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => { st.unit = b.dataset.u; render(); }));
-function save(){ try { localStorage.setItem('beshikOrder2', JSON.stringify({st, v:FIELDS.map(id => $(id).value)})); } catch {} }
-function syncChecks(){ checked('.c', st.color); checked('.s', st.size); checked('.f', st.font); checked('.d', st.deco); }
+const KEY = 'beshikOrder3';
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({st, v:FIELDS.map(id => $(id).value)})); } catch {} }
 try {
-  const d = JSON.parse(localStorage.getItem('beshikOrder2') || 'null');
+  const d = JSON.parse(localStorage.getItem(KEY) || 'null');
   if (d) {
     FIELDS.forEach((id,i) => $(id).value = d.v[i] ?? $(id).value);
     Object.assign(st, d.st);
+    if (!['', 'bal', 'wall', 'other'].includes(st.cat)) st.cat = '';
     if (!(st.color < COLORS.length)) st.color = 0;
     if (!(st.font < FONTS.length)) st.font = 0;
-    if (!(st.size <= WALL)) st.size = -1;
-    if (st.shape !== 'circle') st.shape = 'half';
-    if (st.unit !== 'in') st.unit = 'cm';
+    if (!(st.size < SIZES.length)) st.size = -1;
     if (!(st.deco < DECOS.length)) st.deco = 0;
-    syncChecks();
+    if (!SHAPES.some(s => s[0] === st.shape)) st.shape = 'arch';
+    if (st.unit !== 'in') st.unit = 'cm';
+    document.querySelectorAll('.c').forEach(x => x.setAttribute('aria-checked', +x.dataset.i === st.color));
+    document.querySelectorAll('.f').forEach(x => x.setAttribute('aria-checked', +x.dataset.i === st.font));
+    document.querySelectorAll('.d').forEach(x => x.setAttribute('aria-checked', +x.dataset.i === st.deco));
   }
 } catch {}
-
-function openOrder(){
-  const m = /^#o-(\d+)-(\d+)-(\d+)-(\d+)-([0-9a-f]*)$/.exec(location.hash);
-  if (!m) return;
-  st.font = Math.min(+m[1], FONTS.length - 1); st.color = Math.min(+m[2], COLORS.length - 1);
-  st.size = Math.min(+m[3], SIZES.length) - 1; st.deco = Math.min(+m[4], DECOS.length - 1);
-  $('txt').value = dec(m[5]);
-  syncChecks();
-  const sz = SIZES[st.size];
-  $('ordtxt').textContent = `צבע: ${COLORS[st.color][0]} · בלון: ${st.size >= 0 ? sizeName() : 'לא נבחר'} · גופן: ${FONTS[st.font][0]} · קישוט: ${DECOS[st.deco][0]}`;
-  $('ord').hidden = false;
-  render();
-}
-openOrder();
-addEventListener('hashchange', openOrder);
 
 const ro = new ResizeObserver(fit); ro.observe(tbox);
 document.fonts.ready.then(render);
