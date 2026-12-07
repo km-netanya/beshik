@@ -107,7 +107,7 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
           <rect x="54" y="124" width="292" height="232" rx="14" fill="none" stroke="#cdbb9a" stroke-width="1.5" stroke-dasharray="7 6"/>
           <path d="M360 330 L360 350 Q360 370 340 370 L320 370 Z" fill="#efe6d6"/>
         </g>
-        <g id="decoG"></g>
+        <g id="decoG" fill-rule="evenodd"></g>
       </svg>
       <div id="tbox" class="tb"><div id="prev" class="pv"></div></div>
     </div>
@@ -397,7 +397,8 @@ const DECOS = [
   ['לבבות','M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.7 0 5.9 3.8 4.4 7.3C19.5 16.4 12 21 12 21z'],
   ['כוכבים','M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z'],
   ['כתרים','M2.5 7.5l5 4.2L12 4.5l4.5 7.2 5-4.2-2 11.5h-15zM5 20.5h14v1.5H5z'],
-  ['פרפרים','M11.3 8.6C9.6 5 6.4 3.3 3.8 4.1c-2.3.7-2.2 4 .2 6.4 1 1 2.4 1.6 3.8 1.9-1.9.6-3.3 2.1-3.1 4 .3 2.3 3 3.1 4.9 1.2 1.1-1.1 1.8-2.6 2.2-4.1.4 1.5 1.1 3 2.2 4.1 1.9 1.9 4.6 1.1 4.9-1.2.2-1.9-1.2-3.4-3.1-4 1.4-.3 2.8-.9 3.8-1.9 2.4-2.4 2.5-5.7.2-6.4-2.6-.8-5.8.9-7.5 4.5z']
+  ['פרפרים','M11.3 8.6C9.6 5 6.4 3.3 3.8 4.1c-2.3.7-2.2 4 .2 6.4 1 1 2.4 1.6 3.8 1.9-1.9.6-3.3 2.1-3.1 4 .3 2.3 3 3.1 4.9 1.2 1.1-1.1 1.8-2.6 2.2-4.1.4 1.5 1.1 3 2.2 4.1 1.9 1.9 4.6 1.1 4.9-1.2.2-1.9-1.2-3.4-3.1-4 1.4-.3 2.8-.9 3.8-1.9 2.4-2.4 2.5-5.7.2-6.4-2.6-.8-5.8.9-7.5 4.5z'],
+  ['תפילין','M7.2 2.8H16.8V12H19V14.6H14.36Q14.54 17.18 19.56 19.94L18.84 21.26Q13.02 18.06 12.85 14.6H11.15Q11.01 18.83 5.03 23.01L4.17 21.79Q9.5 18.06 9.65 14.6H5V12H7.2ZM9.1 4.6V5.8H9.75L10.43 9.66L10.6 9.64V10.27H13.9Q14.98 10.27 14.98 9H14.23Q14.23 9.52 13.9 9.52H12.38V5.8H12.85V4.6H11.15V5.8H11.62V9.52H11.17L10.52 5.8H10.8V4.6ZM13.2 4.6V5.8H13.79L13.23 9.14L13.97 9.26L14.55 5.8H14.9V4.6Z']
 ];
 // מיקום הקישוט בכל תצוגה
 const ICON_AT = {bal:282, circle:285, arch:310, oval:305, rect:310, other:305};
@@ -449,7 +450,7 @@ const fontCard = (f, i) => f[3] === 'mf'
 $('fonts').innerHTML = '<p class="fgrp">עברית</p>' + FONTS.map((f,i) => f[3] ? '' : fontCard(f, i)).join('')
   + '<p class="fgrp">גופנים מיוחדים</p>' + FONTS.map((f,i) => f[3] === 'mf' ? fontCard(f, i) : '').join('')
   + '<p class="fgrp">אנגלית – כתב מחובר</p>' + FONTS.map((f,i) => f[3] === 'en' ? fontCard(f, i) : '').join('');
-$('decos').innerHTML = DECOS.map((d,i) => `<button type="button" class="d" role="radio" data-i="${i}" aria-checked="${i===0}">${d[1] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d[1]}"/></svg>` : ''}${d[0]}</button>`).join('');
+$('decos').innerHTML = DECOS.map((d,i) => `<button type="button" class="d" role="radio" data-i="${i}" aria-checked="${i===0}">${d[1] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${d[1]}"/></svg>` : ''}${d[0]}</button>`).join('');
 
 // confetti for the bubble balloons, and balloon garlands for the walls
 {
