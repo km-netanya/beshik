@@ -234,7 +234,11 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
   .kit p{margin:0;display:flex;gap:10px;align-items:flex-start;font-weight:600}
   .kit svg{width:22px;height:22px;flex:none;margin-top:2px;stroke:var(--gold);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
   .kit details{margin-top:8px}
-  .kit summary{cursor:pointer;color:var(--gold);font-weight:700;min-height:36px;display:flex;align-items:center}
+  .kit summary{cursor:pointer;color:#fff;background:var(--gold);font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:100%;margin:12px auto 0;padding:8px 20px;border-radius:999px;list-style:none;box-shadow:0 4px 12px -6px #0005}
+  .kit summary::-webkit-details-marker{display:none}
+  .kit summary .chev{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;margin:0}
+  .kit details[open] summary .chev{transform:rotate(180deg)}
+  .kit details[open] summary{margin-bottom:6px}
   .kit ol{margin:6px 0 0;padding-inline-start:22px;display:grid;gap:5px;font-size:15px}
   .kit ol b{color:var(--ink)}
   .kit .tip{margin-top:8px;font-size:14px;color:var(--mute);font-weight:400}
@@ -271,7 +275,7 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
     <div class="kit">
       <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>הכיתוב מגיע חתוך ומוכן על נייר העברה, להדבקה קלה ומדויקת.</p>
       <details>
-        <summary>איך מדביקים? הדרכה קצרה</summary>
+        <summary>איך מדביקים? לחצו כאן להדרכה קצרה <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <ol>
           <li><b>מנפחים</b> את הבלון עד הסוף, ורק אז מדביקים.</li>
           <li><b>מנגבים</b> את המקום בבלון במטלית יבשה ונקייה.</li>
