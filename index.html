@@ -105,7 +105,7 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
           <rect x="54" y="124" width="292" height="232" rx="14" fill="none" stroke="#cdbb9a" stroke-width="1.5" stroke-dasharray="7 6"/>
           <path d="M360 330 L360 350 Q360 370 340 370 L320 370 Z" fill="#efe6d6"/>
         </g>
-        <path id="decoIcon" d="" transform="translate(182 282) scale(1.5)"/>
+        <g id="decoG"></g>
       </svg>
       <div id="tbox" class="tb"><div id="prev" class="pv"></div></div>
     </div>
@@ -157,6 +157,11 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
 .decos{display:flex;flex-wrap:wrap;gap:10px}
 .d{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;min-height:48px;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600}
 .d svg{width:22px;height:22px;fill:var(--gold)}
+.dq{margin-top:14px;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}.dq[hidden]{display:none}.dq label{font-weight:700;margin:0}
+.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.step button{width:46px;height:46px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--gold);font-weight:700}.step button:disabled{opacity:.3;cursor:default}
+.step output{min-width:40px;text-align:center;font-weight:800;font-size:19px}
+.dq small{color:var(--mute);font-size:13px;flex-basis:100%}
 .free{display:inline-block;background:var(--goldbg);color:var(--gold);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
 .ico{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
 .ico .fl{fill:var(--goldbg)}
@@ -214,6 +219,11 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
   <section class="card">
     <h2><b>5</b>קישוט <span class="free">ללא תוספת תשלום</span></h2>
     <div class="decos" id="decos" role="radiogroup" aria-label="קישוט"></div>
+    <div class="dq" id="dqBox" hidden>
+      <label id="dqL">כמה קישוטים?</label>
+      <div class="step" role="group" aria-labelledby="dqL"><button type="button" id="dqp" aria-label="עוד קישוט">+</button><output id="dqv" aria-live="polite">1</output><button type="button" id="dqm" aria-label="פחות קישוטים">−</button></div>
+      <small id="dqn"></small>
+    </div>
   </section>
 
   <style>
@@ -349,7 +359,17 @@ const DECOS = [
 const ICON_AT = {bal:282, circle:285, arch:310, oval:305, rect:310, other:305};
 
 const $ = id => document.getElementById(id);
-const st = {cat:'', font:0, color:0, size:-1, shape:'arch', deco:0, unit:'cm'};
+const st = {cat:'', font:0, color:0, size:-1, shape:'arch', deco:0, dq:1, unit:'cm'};
+// כמה קישוטים מותר: 5 יחידות לכל 30 ס״מ של כיתוב, ולא יותר מ-10
+const DECO_PER_30 = 5, DECO_MAX = 10;
+function decoCm(){
+  if (st.cat === 'bal' && SIZES[st.size]) return SIZES[st.size][5];
+  if (st.cat === 'wall') return WALL_CM[1];
+  if (st.cat === 'other' && customCm()) return customCm();
+  return 30;
+}
+const maxDeco = () => Math.min(DECO_MAX, Math.max(1, Math.floor(decoCm() * DECO_PER_30 / 30)));
+const decoText = () => st.deco ? `${DECOS[st.deco][0]} × ${st.dq}` : 'ללא';
 const paint = v => Array.isArray(v) ? `linear-gradient(180deg,${v.map(([c, p]) => `${c} ${p * 100}%`).join(',')})` : v;
 const cost = cm => Math.max(30, Math.ceil(cm / 10) * 10);
 const range = (a, b) => cost(a) === cost(b) ? `${cost(a)} ₪` : `${cost(a)}–${cost(b)} ₪`;
@@ -440,10 +460,17 @@ function render(){
   stage.className = `stage m-${m}${st.deco > 0 ? ' deco' : ''}${light ? ' dk' : ''}`;
   $('dkn').hidden = !light;
   if (metal) $('gt').innerHTML = c[1].map(([col, p]) => `<stop offset="${p}" stop-color="${col}"/>`).join('');
-  const icon = $('decoIcon');
-  icon.setAttribute('d', DECOS[st.deco][1]);
-  icon.setAttribute('fill', metal ? 'url(#gt)' : c[1]);
-  icon.setAttribute('transform', `translate(182 ${ICON_AT[m]}) scale(1.5)`);
+  const mx = maxDeco();
+  st.dq = Math.max(1, Math.min(mx, st.dq || 1));
+  $('dqBox').hidden = !st.deco;
+  $('dqv').textContent = st.dq; $('dqp').disabled = st.dq >= mx; $('dqm').disabled = st.dq <= 1;
+  $('dqn').textContent = st.cat ? `אפשר עד ${mx} קישוטים ל${product()}. הכלל: 5 קישוטים לכל 30 ס״מ, ועד 10.` : 'בחרו קודם בשלב 2 למה הכיתוב, כדי לדעת כמה קישוטים אפשר.';
+  const n = st.deco ? st.dq : 0, sc = Math.min(1.5, 230 / (n * 28 || 1)), step = 24 * sc + 4 * sc;
+  $('decoG').innerHTML = Array.from({length: n}, (_, i) => {
+    const cx = 200 + (i - (n - 1) / 2) * step, y = ICON_AT[m] + (36 - 24 * sc) / 2;
+    return `<path d="${DECOS[st.deco][1]}" transform="translate(${(cx - 12 * sc).toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(3)})"/>`;
+  }).join('');
+  $('decoG').setAttribute('fill', metal ? 'url(#gt)' : c[1]);
   $('confetti').style.display = st.cat === 'bal' && st.size >= 2 ? '' : 'none';
   $('subBal').hidden = st.cat !== 'bal'; $('subWall').hidden = st.cat !== 'wall'; $('subOther').hidden = st.cat !== 'other';
   checked('.k', st.cat, 'k'); checked('.s', st.size, 'i'); checked('.w', st.shape, 'sh');
@@ -491,7 +518,7 @@ function pickupText(){
 function message(){
   const f = FONTS[st.font], c = COLORS[st.color], v = id => $(id).value.trim();
   const lines = ['שלום Be Shik, אני רוצה להזמין כיתוב:', '', 'הכיתוב:', v('txt'), '',
-    `מוצר: ${product() || 'לא נבחר'}`, `צבע: ${c[0]}`, `גופן: ${f[0]} (${f[2]})`, `קישוט: ${DECOS[st.deco][0]}`];
+    `מוצר: ${product() || 'לא נבחר'}`, `צבע: ${c[0]}`, `גופן: ${f[0]} (${f[2]})`, `קישוט: ${decoText()}`];
   if (priceText()) lines.push(`מחיר משוער: ${priceText()}`);
   if (v('pd')) lines.push(`איסוף: ${pickupText()}`);
   if (v('nm')) lines.push(`שם: ${v('nm')}`);
@@ -531,6 +558,8 @@ pick('fonts', '.f', b => { st.font = +b.dataset.i; document.querySelectorAll('.f
 pick('decos', '.d', b => { st.deco = +b.dataset.i; document.querySelectorAll('.d').forEach(x => x.setAttribute('aria-checked', x === b)); });
 document.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => { st.unit = b.dataset.u; render(); }));
 const FIELDS = ['txt','nm','ph','ev','nt','cs','pd','pt'];
+$('dqp').addEventListener('click', () => { st.dq++; render(); });
+$('dqm').addEventListener('click', () => { st.dq--; render(); });
 FIELDS.forEach(id => ['input','change'].forEach(t => $(id).addEventListener(t, () => { $('err').textContent = ''; render(); })));
 
 $('copy').addEventListener('click', async () => {
@@ -549,7 +578,7 @@ function openReview(){
   $('mStage').replaceChildren(clone);
   const f = FONTS[st.font], v = id => $(id).value.trim();
   const rows = [['הכיתוב', v('txt'), 'big'], ['מוצר', product()], ['צבע', COLORS[st.color][0]], ['גופן', f[0]],
-    ['קישוט', DECOS[st.deco][0]], ['מחיר משוער', priceText()], ['איסוף', pickupText()], ['שם', v('nm')], ['טלפון', v('ph')], ['האירוע', v('ev')], ['הערות', v('nt')]];
+    ['קישוט', decoText()], ['מחיר משוער', priceText()], ['איסוף', pickupText()], ['שם', v('nm')], ['טלפון', v('ph')], ['האירוע', v('ev')], ['הערות', v('nt')]];
   const dl = $('mList'); dl.replaceChildren();
   rows.filter(r => r[1]).forEach(([k, val, cls]) => {
     const dt = document.createElement('dt'), dd = document.createElement('dd');
@@ -579,6 +608,7 @@ try {
     if (!(st.font < FONTS.length)) st.font = 0;
     if (!(st.size < SIZES.length)) st.size = -1;
     if (!(st.deco < DECOS.length)) st.deco = 0;
+    if (!(st.dq >= 1)) st.dq = 1;
     if (!SHAPES.some(s => s[0] === st.shape)) st.shape = 'arch';
     if (st.unit !== 'in') st.unit = 'cm';
     document.querySelectorAll('.c').forEach(x => x.setAttribute('aria-checked', +x.dataset.i === st.color));
