@@ -66,6 +66,8 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
 .pv{text-align:center;line-height:1.15;white-space:pre-wrap;word-break:break-word;max-width:100%}
 .capt{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:6px;color:var(--mute);font-size:15px}
 .capt b{color:var(--ink)}
+.stage.dk svg .bd{fill:#2f2a25;stroke:#4a423a}.stage.dk svg .bal .bd{fill:url(#bld)}.stage.dk svg .bal ellipse{opacity:.22}
+.dkn{margin:4px 0 0;color:var(--mute);font-size:13px;text-align:center}.dkn[hidden]{display:none}
 </style>
 <div class="grid">
 <div class="left">
@@ -76,11 +78,12 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
           <radialGradient id="bl" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f5f1ea"/><stop offset="1" stop-color="#d8d0c3"/></radialGradient>
           <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a1c"/><stop offset=".45" stop-color="#e9cc6e"/><stop offset=".6" stop-color="#a8842c"/><stop offset="1" stop-color="#f3dc8a"/></linearGradient>
           <linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5513"/><stop offset="0.2" stop-color="#f9e7a1"/><stop offset="0.42" stop-color="#c99a35"/><stop offset="0.52" stop-color="#6b4708"/><stop offset="0.68" stop-color="#b8872a"/><stop offset="0.86" stop-color="#f5dc8b"/><stop offset="1" stop-color="#8f6619"/></linearGradient>
+          <radialGradient id="bld" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#5d554d"/><stop offset=".55" stop-color="#3b352f"/><stop offset="1" stop-color="#231f1b"/></radialGradient>
           <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#5a4020" flood-opacity=".18"/></filter>
         </defs>
         <g class="bal">
           <path d="M200 380 C 185 410, 220 430, 200 455 S 190 470, 200 480" fill="none" stroke="#c9b48a" stroke-width="2"/>
-          <circle cx="200" cy="200" r="170" fill="url(#bl)" stroke="#d6ccbd" stroke-width="1.5"/>
+          <circle class="bd" cx="200" cy="200" r="170" fill="url(#bl)" stroke="#d6ccbd" stroke-width="1.5"/>
           <g id="confetti"></g>
           <ellipse cx="138" cy="112" rx="42" ry="20" fill="#fff" opacity=".75" transform="rotate(-32 138 112)"/>
           <path d="M192 368 L208 368 L204 378 L196 378 Z" fill="#d8d0c3"/>
@@ -91,12 +94,12 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
             <circle cx="200" cy="383" r="7"/>
           </g>
         </g>
-        <g class="w-circle"><circle cx="200" cy="220" r="150" fill="#fbf7ef" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/><g id="gCircle"></g></g>
-        <g class="w-arch"><path d="M70 430 V210 A130 130 0 0 1 330 210 V430 Z" fill="#fbf7ef" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/><g id="gArch"></g><rect x="52" y="430" width="296" height="10" rx="5" fill="url(#gd)"/></g>
-        <g class="w-oval"><ellipse cx="200" cy="235" rx="135" ry="185" fill="#fbf7ef" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/><g id="gOval"></g></g>
-        <g class="w-rect"><rect x="60" y="70" width="280" height="340" rx="14" fill="#fbf7ef" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/><g id="gRect"></g></g>
+        <g class="w-circle"><circle class="bd" cx="200" cy="220" r="150" fill="#fbf7ef" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/><g id="gCircle"></g></g>
+        <g class="w-arch"><path class="bd" d="M70 430 V210 A130 130 0 0 1 330 210 V430 Z" fill="#fbf7ef" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/><g id="gArch"></g><rect x="52" y="430" width="296" height="10" rx="5" fill="url(#gd)"/></g>
+        <g class="w-oval"><ellipse class="bd" cx="200" cy="235" rx="135" ry="185" fill="#fbf7ef" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/><g id="gOval"></g></g>
+        <g class="w-rect"><rect class="bd" x="60" y="70" width="280" height="340" rx="14" fill="#fbf7ef" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/><g id="gRect"></g></g>
         <g class="oth">
-          <rect x="40" y="110" width="320" height="260" rx="20" fill="#fff" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/>
+          <rect class="bd" x="40" y="110" width="320" height="260" rx="20" fill="#fff" stroke="#e2d6c2" stroke-width="2" filter="url(#sh)"/>
           <rect x="54" y="124" width="292" height="232" rx="14" fill="none" stroke="#cdbb9a" stroke-width="1.5" stroke-dasharray="7 6"/>
           <path d="M360 330 L360 350 Q360 370 340 370 L320 370 Z" fill="#efe6d6"/>
         </g>
@@ -104,6 +107,7 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
       </svg>
       <div id="tbox" class="tb"><div id="prev" class="pv"></div></div>
     </div>
+    <p class="dkn" id="dkn" hidden>בתצוגה הרקע כהה, כדי שהצבע הבהיר ייראה היטב</p>
     <div class="capt"><span id="cSize">בחרו למה הכיתוב</span><span id="cFont"></span><span id="cColor"></span></div>
   </div>
 </div>
@@ -115,7 +119,7 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
 .hint b{color:var(--gold)}
 .cols{display:flex;gap:12px;flex-wrap:wrap}
 .c{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 18px 10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:56px;font-weight:600}
-.c i{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:inset 0 -5px 8px #0002}
+.c i{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:inset 0 -5px 8px #0002;border:1px solid #0002}
 .c[aria-checked=true],.f[aria-checked=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .k{border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:14px 10px 12px;cursor:pointer;display:grid;justify-items:center;gap:4px;text-align:center}
@@ -291,13 +295,19 @@ const FONTS = [
   ['Rubik Bubbles',400,'בועות'],['Solitreo',400,'כתב רהוט'],['Noto Rashi Hebrew',600,'כתב רש״י']
 ];
 // הצבעים שזמינים כרגע במלאי. כדי להחזיר צבע, מוסיפים את שמו לרשימה הזאת.
-const IN_STOCK = ['שחור','זהב'];
+const IN_STOCK = ['שחור','זהב מבריק','זהב מט','רוז גולד','לבן','ורוד בייבי'];
 const ALL_COLORS = [
-  ['שחור','#000000'],['זהב',[['#7a5513',0],['#f9e7a1',.2],['#c99a35',.42],['#6b4708',.52],['#b8872a',.68],['#f5dc8b',.86],['#8f6619',1]]],['לבן','#ffffff'],
-  ['כסף',[['#6f747a',0],['#f4f6f8',.25],['#9aa0a6',.5],['#e8ebee',.8],['#7d8288',1]]],['רוז גולד',[['#9a5c50',0],['#f6d2c7',.25],['#b87b6e',.5],['#f0c3b6',.8],['#a8695e',1]]],
+  ['שחור','#000000'],
+  ['זהב מבריק',[['#7a5513',0],['#f9e7a1',.2],['#c99a35',.42],['#6b4708',.52],['#b8872a',.68],['#f5dc8b',.86],['#8f6619',1]]],
+  ['זהב מט','#b38b45'],
+  ['רוז גולד',[['#8a4c42',0],['#f8d6cb',.2],['#cf9282',.42],['#7c4237',.52],['#bd7e6f',.68],['#f4cbbe',.86],['#95584c',1]]],
+  ['לבן','#ffffff'],['ורוד בייבי','#f6b8cb'],
+  ['כסף',[['#6f747a',0],['#f4f6f8',.25],['#9aa0a6',.5],['#e8ebee',.8],['#7d8288',1]]],
   ['אדום','#d62828'],['ורוד','#ec5b93'],['סגול','#7b3fa0'],['כחול','#1f4fb4'],['טורקיז','#14a3a3'],['ירוק','#2e8b57']
 ];
 const COLORS = ALL_COLORS.filter(c => IN_STOCK.includes(c[0]));
+// צבעים בהירים מוצגים על רקע כהה, כדי שיראו אותם
+const LIGHT = ['לבן','ורוד בייבי'];
 // גודלי הבלונים מתוך העלון: שם, סוג, אורך מומלץ, למה מתאים, ס״מ מינימום, ס״מ מקסימום
 const SIZES = [
   ['10 אינץ׳','בלון סטנדרטי','10–15 ס״מ','מתאים לשם, גיל או מילה קצרה',10,15],
@@ -393,7 +403,10 @@ function render(){
   prev.style.filter = metal ? 'drop-shadow(0 1px 0 rgba(70,45,0,.5)) drop-shadow(0 2px 3px rgba(90,60,0,.25))' : '';
   prev.style.color = metal ? 'transparent' : c[1];
   const m = mode();
-  stage.className = `stage m-${m}${st.deco > 0 ? ' deco' : ''}`;
+  const light = LIGHT.includes(c[0]);
+  stage.className = `stage m-${m}${st.deco > 0 ? ' deco' : ''}${light ? ' dk' : ''}`;
+  $('dkn').hidden = !light;
+  if (metal) $('gt').innerHTML = c[1].map(([col, p]) => `<stop offset="${p}" stop-color="${col}"/>`).join('');
   const icon = $('decoIcon');
   icon.setAttribute('d', DECOS[st.deco][1]);
   icon.setAttribute('fill', metal ? 'url(#gt)' : c[1]);
