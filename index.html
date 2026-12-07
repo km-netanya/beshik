@@ -230,6 +230,14 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .card label{display:block;font-weight:600;margin:0 0 6px;font-size:15px}
   .field{margin-top:12px}
+  .kit{margin:16px 0 0;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--bg)}
+  .kit p{margin:0;display:flex;gap:10px;align-items:flex-start;font-weight:600}
+  .kit svg{width:22px;height:22px;flex:none;margin-top:2px;stroke:var(--gold);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .kit details{margin-top:8px}
+  .kit summary{cursor:pointer;color:var(--gold);font-weight:700;min-height:36px;display:flex;align-items:center}
+  .kit ol{margin:6px 0 0;padding-inline-start:22px;display:grid;gap:5px;font-size:15px}
+  .kit ol b{color:var(--ink)}
+  .kit .tip{margin-top:8px;font-size:14px;color:var(--mute);font-weight:400}
   .price{margin:16px 0 0;background:var(--goldbg);border-radius:14px;padding:12px 16px;display:grid;gap:2px}
   .price span{color:var(--mute);font-size:14px}
   .price b{font-size:26px;line-height:1.2}
@@ -260,6 +268,21 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
     </div>
     <div class="field"><label for="ev">ספרו לי על האירוע</label><input id="ev" placeholder="למשל: יום הולדת לנועה (לא חובה)"></div>
     <div class="field"><label for="nt">הערות</label><input id="nt" placeholder="לא חובה"></div>
+    <div class="kit">
+      <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>הכיתוב מגיע חתוך ומוכן על נייר העברה, להדבקה קלה ומדויקת.</p>
+      <details>
+        <summary>איך מדביקים? הדרכה קצרה</summary>
+        <ol>
+          <li><b>מנפחים</b> את הבלון עד הסוף, ורק אז מדביקים.</li>
+          <li><b>מנגבים</b> את המקום בבלון במטלית יבשה ונקייה.</li>
+          <li><b>מקלפים לאט</b> את נייר ההעברה מהנייר האחורי. הכיתוב צריך להישאר על נייר ההעברה. אם אות נשארת למטה, מחזירים, לוחצים עליה ומקלפים שוב.</li>
+          <li><b>מניחים</b> את הכיתוב במרכז הבלון ומחליקים מהאמצע החוצה, בעדינות ובלי בועות.</li>
+          <li><b>משפשפים</b> עם האצבע על כל האותיות.</li>
+          <li><b>מקלפים</b> את נייר ההעברה לאט, צמוד לבלון, והכיתוב נשאר על הבלון.</li>
+        </ol>
+        <p class="tip">טיפ: בבלון עגול אפשר לגזור את נייר ההעברה בין המילים, כדי שכל מילה תתאים לקימור של הבלון.</p>
+      </details>
+    </div>
     <div class="price"><span>מחיר משוער</span><b id="priceNum">בחרו על מה מדביקים</b><small id="priceNote">מינימום הזמנה 30 ₪ · 10 ₪ לכל 10 ס״מ נוספים</small></div>
     <button class="send" id="review" type="button">לתצוגה מקדימה ושליחה</button>
     <p class="err" id="err" role="alert"></p>
@@ -288,7 +311,7 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="box">
     <h2 id="mTitle">כך תיראה ההזמנה שלך</h2>
-    <p class="lead">בדקו שהכול נכון. אם צריך לשנות משהו, חוזרים לעריכה.</p>
+    <p class="lead">בדקו שהכול נכון. אם צריך לשנות משהו, חוזרים לעריכה. הכיתוב מגיע על נייר העברה, עם הדרכה קצרה להדבקה.</p>
     <div class="mWrap">
       <div class="mStage" id="mStage"></div>
       <dl class="mList" id="mList"></dl>
