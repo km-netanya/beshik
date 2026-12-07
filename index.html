@@ -165,8 +165,22 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
 .free{display:inline-block;background:var(--goldbg);color:var(--gold);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
 .ico{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
 .ico .fl{fill:var(--goldbg)}
+.hl{display:grid;gap:8px;margin-top:10px}
+.ho{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px}
+.ho .hm{flex:1;min-width:0;display:grid}
+.ho .hm b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ho .hm small{color:var(--mute);font-size:14px}
+.ho .again{border:0;background:var(--gold);color:#fff;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;flex:none;min-height:44px}
+.ho .del{border:0;background:none;color:var(--mute);font-size:22px;width:40px;height:44px;cursor:pointer;flex:none}
+.hdone{margin:8px 0 0;color:var(--gold);font-weight:700}
 </style>
 <div class="right">
+  <section class="card" id="hist" hidden>
+    <h2>ההזמנות הקודמות שלי</h2>
+    <p class="hint">רוצים להזמין שוב? לוחצים "להזמין שוב", משנים מה שצריך ובוחרים תאריך איסוף. הרשימה נשמרת רק בטלפון הזה.</p>
+    <div class="hl" id="hl"></div>
+    <p class="hdone" id="hdone" role="status"></p>
+  </section>
   <section class="card">
     <h2><b>1</b>צבע הכיתוב</h2>
     <div class="cols" id="cols" role="radiogroup" aria-label="צבעים"></div>
@@ -626,9 +640,7 @@ $('send').addEventListener('click', () => setTimeout(closeReview, 300));
 
 const KEY = 'beshikOrder3';
 function save(){ try { localStorage.setItem(KEY, JSON.stringify({st, v:FIELDS.map(id => $(id).value)})); } catch {} }
-try {
-  const d = JSON.parse(localStorage.getItem(KEY) || 'null');
-  if (d) {
+function applyState(d){
     FIELDS.forEach((id,i) => $(id).value = d.v[i] ?? $(id).value);
     Object.assign(st, d.st);
     if (!['', 'bal', 'wall', 'other'].includes(st.cat)) st.cat = '';
@@ -642,8 +654,44 @@ try {
     document.querySelectorAll('.c').forEach(x => x.setAttribute('aria-checked', +x.dataset.i === st.color));
     document.querySelectorAll('.f').forEach(x => x.setAttribute('aria-checked', +x.dataset.i === st.font));
     document.querySelectorAll('.d').forEach(x => x.setAttribute('aria-checked', +x.dataset.i === st.deco));
-  }
-} catch {}
+}
+try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) applyState(d); } catch {}
+
+const HKEY = 'beshikHistory1';
+function hLoad(){ try { const a = JSON.parse(localStorage.getItem(HKEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } }
+function hSave(a){ try { localStorage.setItem(HKEY, JSON.stringify(a.slice(0, 10))); } catch {} }
+function showHist(){
+  const a = hLoad(), list = $('hl');
+  $('hist').hidden = !a.length; list.replaceChildren();
+  a.forEach((e, i) => {
+    const row = document.createElement('div'); row.className = 'ho';
+    const m = document.createElement('div'); m.className = 'hm';
+    const b = document.createElement('b'); b.textContent = (e.txt || '').split('\n').join(' · ');
+    const sm = document.createElement('small');
+    sm.textContent = [(e.prod || '').replace(/\s*\(.*\)/, ''), e.col, new Date(e.when).toLocaleDateString('he-IL')].filter(Boolean).join(' · ');
+    m.append(b, sm);
+    const again = document.createElement('button'); again.type = 'button'; again.className = 'again'; again.textContent = 'להזמין שוב';
+    again.addEventListener('click', () => {
+      try { applyState({st: e.st, v: e.v}); } catch {}
+      $('pd').value = ''; $('pt').value = ''; clearBad(); $('err').textContent = '';
+      render();
+      $('hdone').textContent = 'ההזמנה מולאה. שנו מה שצריך ובחרו תאריך איסוף בשלב 6.';
+      $('txt').scrollIntoView({block:'center', behavior:'smooth'});
+    });
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'del'; del.textContent = '×';
+    del.setAttribute('aria-label', 'מחיקה מהרשימה');
+    del.addEventListener('click', () => { const x = hLoad(); x.splice(i, 1); hSave(x); $('hdone').textContent = ''; showHist(); });
+    row.append(m, again, del); list.append(row);
+  });
+}
+$('send').addEventListener('click', () => {
+  const v = id => $(id).value.trim();
+  const e = {when: Date.now(), txt: v('txt'), prod: product(), col: COLORS[st.color][0], st: {...st}, v: FIELDS.map(id => $(id).value)};
+  const same = x => x.txt === e.txt && x.prod === e.prod && x.col === e.col && x.st && x.st.font === e.st.font;
+  hSave([e, ...hLoad().filter(x => !same(x))]);
+  setTimeout(showHist, 400);
+});
+showHist();
 
 const ro = new ResizeObserver(fit); ro.observe(tbox);
 document.fonts.ready.then(render);
