@@ -6,7 +6,7 @@
 <title>Be Shik · כיתוב לבלונים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alef:wght@700&family=Amatic+SC:wght@700&family=Assistant:wght@400;600;700;800&family=Bellefair&family=Bona+Nova:wght@700&family=David+Libre:wght@700&family=Frank+Ruhl+Libre:wght@700&family=Great+Vibes&family=Heebo:wght@800&family=Karantina:wght@700&family=Miriam+Libre:wght@700&family=Noto+Rashi+Hebrew:wght@600&family=Playpen+Sans+Hebrew:wght@600&family=Rubik:wght@700&family=Rubik+Bubbles&family=Secular+One&family=Solitreo&family=Suez+One&family=Varela+Round&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alef:wght@700&family=Amatic+SC:wght@700&family=Assistant:wght@400;600;700;800&family=Bellefair&family=Bona+Nova:wght@700&family=David+Libre:wght@700&family=Frank+Ruhl+Libre:wght@700&family=Great+Vibes&family=Heebo:wght@800&family=Karantina:wght@700&family=Miriam+Libre:wght@700&family=Noto+Rashi+Hebrew:wght@600&family=Playpen+Sans+Hebrew:wght@600&family=Rubik:wght@700&family=Secular+One&family=Solitreo&family=Suez+One&family=Varela+Round&family=Dancing+Script:wght@700&family=Pacifico&family=Allura&family=Alex+Brush&family=Sacramento&family=Parisienne&family=Satisfy&display=swap">
 <style>
 /* VOICE: the Be Shik flyer — soft, festive, elegant; cream paper with gold.
    IDEA: the balloon itself — the customer's words printed on a balloon, tied with a gold bow.
@@ -65,7 +65,7 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
 .stage.m-oval .tb{left:23.75%;width:52.5%;top:33.3%;height:33.3%}.stage.m-oval.deco .tb{top:30%;height:31%}
 .stage.m-rect .tb{left:21.25%;width:57.5%;top:33.3%;height:33.3%}.stage.m-rect.deco .tb{top:30%;height:31%}
 .stage.m-other .tb{left:17.5%;width:65%;top:31.25%;height:37.5%}.stage.m-other.deco .tb{top:29%;height:33%}
-.pv{text-align:center;line-height:1.15;white-space:pre-wrap;word-break:break-word;max-width:100%}
+.pv{unicode-bidi:plaintext;text-align:center;line-height:1.15;white-space:pre-wrap;word-break:break-word;max-width:100%}
 .capt{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:6px;color:var(--mute);font-size:15px}
 .capt b{color:var(--ink)}
 .stage.dk svg .bd{fill:#2f2a25;stroke:#4a423a}.stage.dk svg .bal .bd{fill:url(#bld)}.stage.dk svg .bal ellipse{opacity:.22}
@@ -147,6 +147,8 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
 .fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:420px;overflow-y:auto;padding:2px}
 .f{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px 8px;text-align:start;cursor:pointer;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
 .f span{font-size:27px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f.en{grid-column:span 2}.f.en span{direction:ltr;text-align:right;font-size:32px}
+.fgrp{grid-column:1/-1;margin:6px 0 0;font-weight:700;color:var(--gold);font-size:15px}.fgrp:first-child{margin-top:0}
 .f small{color:var(--mute);font-size:13px}
 .decos{display:flex;flex-wrap:wrap;gap:10px}
 .d{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;min-height:48px;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600}
@@ -196,6 +198,7 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
   <section class="card">
     <h2><b>3</b>הכיתוב <span class="req">*</span></h2>
     <textarea id="txt" placeholder="למשל: מזל טוב&#10;אמא" aria-label="הכיתוב"></textarea>
+    <p class="hint">אפשר לכתוב גם באנגלית, למשל Happy Birthday, ולבחור גופן מחובר באנגלית בשלב 4.</p>
     <p class="hint" id="txtHint">אפשר לכתוב כמה שורות. כל שורה חדשה תופיע בשורה נפרדת.</p>
   </section>
 
@@ -294,7 +297,11 @@ const FONTS = [
   ['Frank Ruhl Libre',700,'ספרותי'],['David Libre',700,'דוד קלאסי'],['Bona Nova',700,'אלגנטי'],
   ['Bellefair',400,'עדין ואלגנטי'],['Miriam Libre',700,'מרים'],['Alef',700,'פשוט'],
   ['Amatic SC',700,'כתב יד צר'],['Karantina',700,'צר וגבוה'],['Playpen Sans Hebrew',600,'כתב יד שמח'],
-  ['Rubik Bubbles',400,'בועות'],['Solitreo',400,'כתב רהוט'],['Noto Rashi Hebrew',600,'כתב רש״י']
+  ['Solitreo',400,'כתב רהוט'],['Noto Rashi Hebrew',600,'כתב רש״י'],
+  // גופנים באנגלית, כתב מחובר (הסימון en)
+  ['Great Vibes',400,'מחובר ואלגנטי','en'],['Dancing Script',700,'מחובר ושמח','en'],['Pacifico',400,'מחובר ועבה','en'],
+  ['Allura',400,'מחובר ועדין','en'],['Alex Brush',400,'מכחול מחובר','en'],['Sacramento',400,'דק ומחובר','en'],
+  ['Parisienne',400,'מחובר קלאסי','en'],['Satisfy',400,'מחובר וזורם','en']
 ];
 // הצבעים שזמינים כרגע במלאי. כדי להחזיר צבע, מוסיפים את שמו לרשימה הזאת.
 const IN_STOCK = ['שחור','זהב מבריק','זהב מט','רוז גולד','לבן','ורוד בייבי'];
@@ -355,7 +362,9 @@ function product(){
 $('cols').innerHTML = COLORS.map((c,i) => `<button type="button" class="c" role="radio" data-i="${i}" aria-checked="${i===0}"><i style="background:${paint(c[1])}"></i>${c[0]}</button>`).join('');
 $('sizes').innerHTML = SIZES.map((s,i) => `<button type="button" class="s" role="radio" data-i="${i}" aria-checked="false"><b>${s[0]}</b><span>${s[1]}</span><em>אורך מומלץ: ${s[2]}</em><small>${s[3]}</small><small class="pr">מחיר משוער: ${range(s[4], s[5])}</small></button>`).join('');
 $('shapes').innerHTML = SHAPES.map(s => `<button type="button" class="w" role="radio" data-sh="${s[0]}" aria-checked="${s[0]===st.shape}"><svg viewBox="0 0 56 56" class="ico" aria-hidden="true">${s[3]}</svg>${s[1]}<small>${s[2]}</small></button>`).join('');
-$('fonts').innerHTML = FONTS.map((f,i) => `<button type="button" class="f" role="radio" data-i="${i}" aria-checked="${i===0}"><span style="font-family:'${f[0]}';font-weight:${f[1]}">שלום</span><small>${f[0]} · ${f[2]}</small></button>`).join('');
+const fontCard = (f, i) => `<button type="button" class="f${f[3] ? ' en' : ''}" role="radio" data-i="${i}" aria-checked="${i===0}"><span style="font-family:'${f[0]}';font-weight:${f[1]}">${f[3] ? 'Happy Birthday' : 'שלום'}</span><small>${f[0]} · ${f[2]}</small></button>`;
+$('fonts').innerHTML = '<p class="fgrp">עברית</p>' + FONTS.map((f,i) => f[3] ? '' : fontCard(f, i)).join('')
+  + '<p class="fgrp">אנגלית – כתב מחובר</p>' + FONTS.map((f,i) => f[3] ? fontCard(f, i) : '').join('');
 $('decos').innerHTML = DECOS.map((d,i) => `<button type="button" class="d" role="radio" data-i="${i}" aria-checked="${i===0}">${d[1] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d[1]}"/></svg>` : ''}${d[0]}</button>`).join('');
 
 // confetti for the bubble balloons, and balloon garlands for the walls
@@ -377,7 +386,8 @@ $('decos').innerHTML = DECOS.map((d,i) => `<button type="button" class="d" role=
   $('gRect').innerHTML = garland([...corner(64, 74, 1, 1), ...corner(336, 406, -1, -1)]);
 }
 
-const sample = () => ($('txt').value.split('\n').find(l => l.trim()) || 'שלום').trim().slice(0,16);
+const sample = () => ($('txt').value.split('\n').find(l => /[\u0590-\u05FF]/.test(l)) || 'שלום').trim().slice(0,16);
+const sampleEn = () => { const l = ($('txt').value.split('\n').find(l => /[A-Za-z]/.test(l)) || '').trim(); return l ? l.slice(0, 18) : 'Happy Birthday'; };
 const tbox = $('tbox'), prev = $('prev'), stage = $('stage');
 
 function fitIn(box, el){
@@ -425,7 +435,8 @@ function render(){
     : st.cat === 'wall' ? `לקיר בלונים מתאים כיתוב בגודל <b>${WALL_CM[0]}–${WALL_CM[1]} ס״מ</b>.`
     : 'אפשר לכתוב כמה שורות. כל שורה חדשה תופיע בשורה נפרדת.';
   const smp = sample();
-  document.querySelectorAll('.f span').forEach(sp => sp.textContent = smp);
+  const smpEn = sampleEn();
+  document.querySelectorAll('.f span').forEach(sp => sp.textContent = sp.parentNode.classList.contains('en') ? smpEn : smp);
   fit();
   document.fonts.load(`${f[1]} 40px '${f[0]}'`, prev.textContent).then(fit).catch(()=>{});
   showPrice(); updateLink(); save();
