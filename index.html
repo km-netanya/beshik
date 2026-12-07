@@ -46,7 +46,7 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
   <div>
     <p class="tag">הדפסות מתוקות לאירוע מושלם</p>
     <h1>כיתוב ועיצוב אישי לבלונים</h1>
-    <p class="sub">בוחרים צבע, למה הכיתוב (בלון, קיר בלונים או אחר), כיתוב וגופן, ושולחים את ההזמנה בוואטסאפ.</p>
+    <p class="sub">בוחרים צבע, על מה מדביקים (בלון, קיר בלונים או אחר), כיתוב וגופן, ושולחים את ההזמנה בוואטסאפ.</p>
   </div>
 </header>
 
@@ -111,7 +111,7 @@ header p.sub{margin:6px 0 0;color:var(--mute)}
     </div>
     <p class="dkn" id="mfn" hidden></p>
     <p class="dkn" id="dkn" hidden>בתצוגה הרקע כהה, כדי שהצבע הבהיר ייראה היטב</p>
-    <div class="capt"><span id="cSize">בחרו למה הכיתוב</span><span id="cFont"></span><span id="cColor"></span></div>
+    <div class="capt"><span id="cSize">בחרו על מה מדביקים</span><span id="cFont"></span><span id="cColor"></span></div>
   </div>
 </div>
 
@@ -173,7 +173,7 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
   </section>
 
   <section class="card">
-    <h2><b>2</b>למה הכיתוב? <span class="req">*</span></h2>
+    <h2><b>2</b>על מה מדביקים? <span class="req">*</span></h2>
     <div class="cats" id="cats" role="radiogroup" aria-label="סוג המוצר">
       <button type="button" class="k" role="radio" data-k="bal" aria-checked="false">
         <svg viewBox="0 0 48 48" class="ico" aria-hidden="true"><ellipse class="fl" cx="24" cy="19" rx="13" ry="15"/><path d="M22 34h4l-2 3zM24 37c-3 3 3 5 0 9"/></svg>
@@ -260,7 +260,7 @@ textarea{min-height:92px;resize:vertical;font-size:18px}
     </div>
     <div class="field"><label for="ev">ספרו לי על האירוע</label><input id="ev" placeholder="למשל: יום הולדת לנועה (לא חובה)"></div>
     <div class="field"><label for="nt">הערות</label><input id="nt" placeholder="לא חובה"></div>
-    <div class="price"><span>מחיר משוער</span><b id="priceNum">בחרו למה הכיתוב</b><small id="priceNote">מינימום הזמנה 30 ₪ · 10 ₪ לכל 10 ס״מ נוספים</small></div>
+    <div class="price"><span>מחיר משוער</span><b id="priceNum">בחרו על מה מדביקים</b><small id="priceNote">מינימום הזמנה 30 ₪ · 10 ₪ לכל 10 ס״מ נוספים</small></div>
     <button class="send" id="review" type="button">לתצוגה מקדימה ושליחה</button>
     <p class="err" id="err" role="alert"></p>
     <button class="sec" id="copy" type="button">העתקת פרטי ההזמנה</button>
@@ -464,7 +464,7 @@ function render(){
   st.dq = Math.max(1, Math.min(mx, st.dq || 1));
   $('dqBox').hidden = !st.deco;
   $('dqv').textContent = st.dq; $('dqp').disabled = st.dq >= mx; $('dqm').disabled = st.dq <= 1;
-  $('dqn').textContent = st.cat ? `אפשר עד ${mx} קישוטים ל${product()}. הכלל: 5 קישוטים לכל 30 ס״מ, ועד 10.` : 'בחרו קודם בשלב 2 למה הכיתוב, כדי לדעת כמה קישוטים אפשר.';
+  $('dqn').textContent = st.cat ? `אפשר עד ${mx} קישוטים ל${product()}. הכלל: 5 קישוטים לכל 30 ס״מ, ועד 10.` : 'בחרו קודם בשלב 2 על מה מדביקים, כדי לדעת כמה קישוטים אפשר.';
   const n = st.deco ? st.dq : 0, sc = Math.min(1.5, 230 / (n * 28 || 1)), step = 24 * sc + 4 * sc;
   $('decoG').innerHTML = Array.from({length: n}, (_, i) => {
     const cx = 200 + (i - (n - 1) / 2) * step, y = ICON_AT[m] + (36 - 24 * sc) / 2;
@@ -476,7 +476,7 @@ function render(){
   checked('.k', st.cat, 'k'); checked('.s', st.size, 'i'); checked('.w', st.shape, 'sh');
   document.querySelectorAll('[data-u]').forEach(b => b.setAttribute('aria-pressed', b.dataset.u === st.unit));
   const cs = $('cSize'); cs.replaceChildren();
-  if (st.cat) { const b = document.createElement('b'); b.textContent = product(); cs.append(b); } else cs.textContent = 'בחרו למה הכיתוב';
+  if (st.cat) { const b = document.createElement('b'); b.textContent = product(); cs.append(b); } else cs.textContent = 'בחרו על מה מדביקים';
   $('cFont').textContent = f[0]; $('cColor').textContent = c[0];
   const sz = st.cat === 'bal' ? SIZES[st.size] : null;
   $('txtHint').innerHTML = sz ? `לבלון ${sz[0]} מומלץ כיתוב באורך <b>${sz[2]}</b>. ${sz[3]}.`
@@ -498,7 +498,7 @@ function priceText(){
 }
 function showPrice(){
   const p = priceText();
-  $('priceNum').textContent = p || (st.cat === 'bal' ? 'בחרו גודל בלון' : 'בחרו למה הכיתוב');
+  $('priceNum').textContent = p || (st.cat === 'bal' ? 'בחרו גודל בלון' : 'בחרו על מה מדביקים');
   const sz = st.cat === 'bal' ? SIZES[st.size] : null;
   $('priceNote').textContent = sz ? `לפי כיתוב באורך ${sz[2]} · המחיר הסופי לפי האורך בפועל · מינימום הזמנה 30 ₪`
     : st.cat === 'wall' ? `לפי כיתוב בגודל ${WALL_CM[0]}–${WALL_CM[1]} ס״מ · המחיר הסופי לפי האורך בפועל`
@@ -540,7 +540,7 @@ function fail(msg, el){
   return true;
 }
 function problem(){
-  if (!st.cat) return fail('צריך לבחור למה הכיתוב: בלון, קיר בלונים או אחר (שלב 2).', $('cats'));
+  if (!st.cat) return fail('צריך לבחור על מה מדביקים: בלון, קיר בלונים או אחר (שלב 2).', $('cats'));
   if (st.cat === 'bal' && st.size < 0) return fail('צריך לבחור גודל בלון (שלב 2).', $('sizes'));
   if (st.cat === 'other' && !$('cs').value.trim()) return fail('צריך לרשום את הגודל שאתם רוצים (שלב 2).', $('cs'));
   if (!$('txt').value.trim()) return fail('צריך לכתוב את הכיתוב (שלב 3).', $('txt'));
