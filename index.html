@@ -560,7 +560,7 @@ function pickupText(){
 function message(){
   const f = FONTS[st.font], c = COLORS[st.color], v = id => $(id).value.trim();
   const lines = ['שלום Be Shik, אני רוצה להזמין כיתוב:', '', 'הכיתוב:', v('txt'), '',
-    `מוצר: ${product() || 'לא נבחר'}`, `צבע: ${c[0]}`, `גופן: ${f[0]} (${f[2]})`, `קישוט: ${decoText()}`];
+    `כיתוב ל: ${product() || 'לא נבחר'}`, `צבע: ${c[0]}`, `גופן: ${f[0]} (${f[2]})`, `קישוט: ${decoText()}`];
   if (priceText()) lines.push(`מחיר משוער: ${priceText()}`);
   if (v('pd')) lines.push(`איסוף: ${pickupText()}`);
   if (v('nm')) lines.push(`שם: ${v('nm')}`);
@@ -619,7 +619,7 @@ function openReview(){
   clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
   $('mStage').replaceChildren(clone);
   const f = FONTS[st.font], v = id => $(id).value.trim();
-  const rows = [['הכיתוב', v('txt'), 'big'], ['מוצר', product()], ['צבע', COLORS[st.color][0]], ['גופן', f[0]],
+  const rows = [['הכיתוב', v('txt'), 'big'], ['כיתוב ל', product()], ['צבע', COLORS[st.color][0]], ['גופן', f[0]],
     ['קישוט', decoText()], ['מחיר משוער', priceText()], ['איסוף', pickupText()], ['שם', v('nm')], ['טלפון', v('ph')], ['האירוע', v('ev')], ['הערות', v('nt')]];
   const dl = $('mList'); dl.replaceChildren();
   rows.filter(r => r[1]).forEach(([k, val, cls]) => {
