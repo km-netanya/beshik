@@ -402,7 +402,7 @@ const SHAPES = [
 ];
 const WALLS = [
   ['s', '\u206650–60\u2069 ס״מ', 'קיר קטן', 50, 60],
-  ['l', '\u2066150–160\u2069 ס״מ', 'קיר גדול', 150, 160],
+  ['l', '\u2066150–160\u2069 ס״מ', 'קיר גדול', 0, 0],
   ['c', 'גודל אחר', 'רושמים את הגודל בעצמכם', 0, 0]
 ];
 const DECOS = [
@@ -425,7 +425,7 @@ const st = {cat:'', font:0, color:0, size:-1, shape:'arch', wall:'s', deco:0, dq
 const DECO_PER_30 = 5, DECO_MAX = 10;
 function decoCm(){
   if (st.cat === 'bal' && SIZES[st.size]) return SIZES[st.size][5];
-  if (st.cat === 'wall') return (wallRange() || [60, 60])[1];
+  if (st.cat === 'wall') return 60;
   if (st.cat === 'other' && customCm()) return customCm();
   return 30;
 }
@@ -549,7 +549,7 @@ function render(){
   $('cFont').textContent = f[0]; $('cColor').textContent = c[0];
   const sz = st.cat === 'bal' ? SIZES[st.size] : null;
   $('txtHint').innerHTML = sz ? `לבלון ${sz[0]} מומלץ כיתוב באורך <b>${sz[2]}</b>. ${sz[3]}.`
-    : st.cat === 'wall' && wallRange() ? `לקיר בגודל <b>${wallLabel()}</b> נכין כיתוב שמתאים לגודל הקיר.`
+    : st.cat === 'wall' && wallRange() ? `לקיר בגודל <b>${wallLabel()}</b> נכין כיתוב בגודל שמתאים לקיר.`
     : 'אפשר לכתוב כמה שורות. כל שורה חדשה תופיע בשורה נפרדת.';
   const smp = sample();
   const smpEn = sampleEn();
@@ -561,7 +561,7 @@ function render(){
 
 function priceText(){
   if (st.cat === 'bal') { const sz = SIZES[st.size]; return sz ? range(sz[4], sz[5]) : ''; }
-  if (st.cat === 'wall') { const r = wallRange(); return r ? range(r[0], r[1]) : 'רשמו את גודל הקיר'; }
+  if (st.cat === 'wall') return st.wall === 's' ? range(50, 60) : wallRange() ? 'לפי אורך הכיתוב' : '';
   if (st.cat === 'other') { const cm = customCm(); return cm ? `${cost(cm)} ₪` : 'החל מ-30 ₪'; }
   return '';
 }
@@ -570,7 +570,9 @@ function showPrice(){
   $('priceNum').textContent = p || (st.cat === 'bal' ? 'בחרו גודל בלון' : 'בחרו על מה מדביקים');
   const sz = st.cat === 'bal' ? SIZES[st.size] : null;
   $('priceNote').textContent = sz ? `לפי כיתוב באורך ${sz[2]} · המחיר הסופי לפי האורך בפועל · מינימום הזמנה 30 ₪`
-    : st.cat === 'wall' && wallRange() ? `לפי קיר בגודל ${wallLabel()} · המחיר הסופי לפי האורך בפועל`
+    : st.cat === 'wall' && st.wall === 's' ? `לפי כיתוב באורך \u206650–60\u2069 ס״מ · המחיר הסופי לפי האורך בפועל`
+    : st.cat === 'wall' && wallRange() ? `Be Shik יקבעו איתכם את אורך הכיתוב לקיר. מינימום 30 ₪, ועוד 10 ₪ לכל 10 ס״מ של כיתוב`
+    : st.cat === 'wall' ? 'רשמו את גודל הקיר'
     : st.cat === 'other' && customCm() ? `לפי ${$('cs').value.trim()} ${unitName()} · מינימום הזמנה 30 ₪ · 10 ₪ לכל 10 ס״מ נוספים`
     : 'מינימום הזמנה 30 ₪ · 10 ₪ לכל 10 ס״מ נוספים';
 }
